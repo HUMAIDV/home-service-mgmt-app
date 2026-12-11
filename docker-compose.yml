@@ -1,10 +1,9 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: humaidv/home-service-mgmt-app:latest
+    container_name: home-service-app
     restart: unless-stopped
     ports:
       - "8000:8000"
     env_file:
-      - ./server/.env
+      - .env
