@@ -79,7 +79,10 @@ function ServiceDetails() {
                     <div className="h-64 md:h-80 bg-gray-100 rounded-3xl flex items-center justify-center overflow-hidden">
                         <span className="text-7xl text-gray-400">
                             {/* {service.icon} */}
-                            <img src={service.image} alt={service.name} />
+                            <img src={service.image || '/default_service.webp'} alt={service.image} onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/default_service.webp';
+                            }} />
 
                         </span>
                     </div>

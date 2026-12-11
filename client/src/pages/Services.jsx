@@ -165,7 +165,11 @@ function Services() {
                                 className="border border-gray-200 rounded-2xl overflow-hidden hover:shadow-md transition"
                             >
                                 <Link to={`/services/${service._id}`} className="h-40 bg-gray-100 flex items-center justify-center">
-                                    <img src={service.image} alt={service.image} className='object-cover w-full h-full' />
+                                    <img src={service.image || '/default_service.webp'} alt={service.image} onError={(e) => {
+                                        e.currentTarget.onerror = null;
+                                        e.currentTarget.src = '/default_service.webp';
+                                    }}
+                                        className='object-cover w-full h-full' />
                                 </Link>
 
                                 <div className="p-3 sm:p-4">

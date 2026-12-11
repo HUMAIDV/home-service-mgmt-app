@@ -13,7 +13,7 @@ function Navbar() {
             <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
 
                 <Link to="/" className="text-2xl font-bold tracking-tight">
-                    HomeServe<span className="text-gray-400">.</span>
+                    HomeSerrve<span className="text-gray-400">.</span>
                 </Link>
 
                 <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
