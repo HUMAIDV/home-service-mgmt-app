@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #ffffff;
+    color: #000000;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (max-width:425px){
+    .service-card-container{
+        grid-template-columns: 1fr;
+    }
+}
