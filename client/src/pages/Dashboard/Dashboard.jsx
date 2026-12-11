@@ -5,7 +5,7 @@ import { useProfile } from "../../hooks/useProfile";
 import { useRecurringSchedules } from "../../hooks/useRecurringSchedule";
 import { useServiceRequests } from "../../hooks/useServiceRequest";
 import { useServices } from "../../hooks/useServices";
-import StatsCard from "./statsCard";
+import StatsCard from "./StatsCard";
 
 function Dashboard() {
 
