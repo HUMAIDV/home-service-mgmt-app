@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-
 * {
     box-sizing: border-box;
 }
@@ -17,7 +16,7 @@ button {
   cursor: pointer;
 }
 nav a{
-    color: #2e2e2e;
+    color: #a1a0a0;
 }
 a.active{
     color: #000000;
@@ -28,10 +27,4 @@ a.profile-icon.active #inactive{
 }
 a.profile-icon.active #active{
     display: inline-block;
-}
-
-@media (max-width:425px){
-    .service-card-container{
-        grid-template-columns: 1fr;
-    }
 }

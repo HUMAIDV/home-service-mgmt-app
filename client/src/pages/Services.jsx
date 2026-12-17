@@ -151,7 +151,7 @@ function Services() {
                 </section>
 
                 {/* Service Cards */}
-                <section className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5 mt-5 service-card-container">
+                <section className="grid grid-cols-1 min-[426px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5 mt-5 service-card-container">
 
                     {filteredServices.map(service => {
 
@@ -168,7 +168,6 @@ function Services() {
                                     <img src={service.image || '/default-service-image.png'} alt={service.image} onError={(e) => {
                                         e.currentTarget.onerror = null;
                                         e.currentTarget.src = '/default-service-image.jpeg';
-                                        // e.currentTarget.width = 1;
                                     }}
                                         className='object-cover w-full h-full' />
                                 </Link>

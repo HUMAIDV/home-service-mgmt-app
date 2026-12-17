@@ -184,7 +184,7 @@ function Home() {
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 service-card-container">
+                        <div className="grid grid-cols-1 min-[426px]:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
 
                             {popularServices.map((service) => {
                                 const ratings = feedbacks?.filter(feedback => feedback.requestId?.serviceId?._id.toString() === service._id.toString()).map(f => f.rating)

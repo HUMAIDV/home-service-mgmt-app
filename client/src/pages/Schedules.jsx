@@ -29,7 +29,7 @@ function Schedules() {
             {recurringSchedules.length > 0 ? (
                 <>
 
-                    <h1 className='font-bold my-2'>Order history</h1>
+                    <h1 className='font-bold my-2'>My Schedules</h1>
 
                     <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
@@ -71,8 +71,7 @@ function Schedules() {
                                         <td>{new Date(schedule?.endDate).toDateString()}</td>
                                         <td>{new Date(schedule?.nextRunAt).toDateString()}</td>
 
-
-                                        <td>
+                                        <td className="min-w-40">
                                             <span
                                                 className={`inline-flex items-center gap-2 p-1 px-2 rounded-lg border-2 max-w-fit ${schedule?.isActive ? 'border-green-300' : 'border-yellow-300'
                                                     }`}
@@ -87,7 +86,15 @@ function Schedules() {
                                                 )}
                                             </span>
                                         </td>
-                                        <td>{schedule?.createdAt}</td>
+                                        <td>{new Date(schedule?.createdAt).toLocaleDateString("en-IN", {
+                                            timeZone: "UTC",
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric",
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                            hour12: true,
+                                        })}</td>
 
                                         <td>
                                             {schedule?.isActive ? (

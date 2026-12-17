@@ -43,7 +43,7 @@ function Bookings() {
             {serviceRequestsByUserId.length > 0 ? (
                 <>
 
-                    <h1 className='font-bold my-2'>Order history</h1>
+                    <h1 className='font-bold my-2'>My Bookings</h1>
 
                     <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
@@ -70,6 +70,7 @@ function Bookings() {
 
                                             <td>
                                                 {new Date(booking?.scheduledAt).toLocaleDateString("en-IN", {
+                                                    timeZone: "UTC",
                                                     day: "numeric",
                                                     month: "short",
                                                     year: "numeric",
@@ -80,7 +81,7 @@ function Bookings() {
                                             </td>
                                             <td>{booking?.price}</td>
 
-                                            <td>
+                                            <td className="min-w-40">
                                                 <span
                                                     className={`p-1 px-2 rounded-lg border-2 ${booking.status === "completed"
                                                         ? "border-green-300 flex items-center gap-2 max-w-fit"
