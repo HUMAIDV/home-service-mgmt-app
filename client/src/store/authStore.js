@@ -4,10 +4,11 @@ import api from "../services/api"
 const useAuthStore = create((set) => ({
     user: null,
 
-    loading: true,
+    loading: false,
 
     checkAuth: async () => {
         try {
+            set({ loading: true })
             const res = await api.get('/auth/me')
             set({ user: res.data.user })
         } catch (error) {
@@ -19,9 +20,10 @@ const useAuthStore = create((set) => ({
 
     register: async (formData) => {
         try {
+            set({ loading: true })
             const res = await api.post('/auth/register', formData);
             set({ user: res.data.user });
-        }   catch (error) {
+        } catch (error) {
             console.error('Registration failed:', error);
             throw error;
         } finally {
@@ -31,6 +33,7 @@ const useAuthStore = create((set) => ({
 
     login: async (credentials) => {
         try {
+            set({ loading: true })
             const res = await api.post('/auth/login', credentials);
             set({ user: res.data.user });
         } catch (error) {

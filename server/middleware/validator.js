@@ -28,28 +28,6 @@ export const validateRegister = [
         .withMessage('Password must contain at least 8 characters')
 ];
 
-export const validateUser = [
-
-    body('name')
-        .trim()
-        .notEmpty()
-        .withMessage('Name is required'),
-
-    body('email')
-        .trim()
-        .notEmpty()
-        .withMessage('Email is required')
-        .isEmail()
-        .withMessage('Invalid email'),
-
-    body('contact')
-        .trim()
-        .notEmpty()
-        .withMessage('Contact is required')
-        .isMobilePhone('any')
-        .withMessage('Invalid contact number'),
-
-]
 export const validatePartner = [
 
     body('userId')
@@ -93,8 +71,6 @@ export const validateFeedback = [
 
     body('partnerId')
         .optional()
-        .notEmpty()
-        .withMessage('Partner ID is required')
         .isMongoId()
         .withMessage('Invalid partner ID'),
 
@@ -244,7 +220,6 @@ export const validateServiceRequest = [
             }
             return true;
         })
-
 ]
 
 export const validateRequest = (req, res, next) => {

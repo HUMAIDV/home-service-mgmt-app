@@ -26,14 +26,13 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.static(publicDir))
 
-// app.use(cors())
 app.use(cors({
     origin: [ process.env.APP_URL , process.env.APP_URL_LOCALHOST ] ,
     credentials: true
 }));
 
 app.get('/api', (req, res) => {
-    res.send('Welcome');
+    res.send('Welcome...');
 });
 
 app.use('/api/auth', authRoutes);
@@ -41,9 +40,9 @@ app.use('/api/users', userRoutes);
 app.use('/api/partners', partnerRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/service-requests', serviceRequestRoutes);
-app.use('/api/feedbacks', feedbackRoutes);
 app.use('/api/recurring-schedules', recurringScheduleRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/feedbacks', feedbackRoutes);
 
 app.get('*name', (req,res)=> {
     res.sendFile(path.join(publicDir, 'index.html'))

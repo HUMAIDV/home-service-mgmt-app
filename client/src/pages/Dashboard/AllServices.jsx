@@ -2,16 +2,14 @@ import { Link, useNavigate } from "react-router-dom";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
 import { useServices } from "../../hooks/useServices";
 import DeleteButton from "../../components/common/DeleteButton";
+import useAuthStore from "../../store/authStore";
+import Loader from "../../components/common/Loader";
 
 function AllServices() {
-    // const { serviceRequests, isLoading, isError, cancelServiceRequest } = useServiceRequests();
-    const {
-        services,
-        isLoading,
-        isError,
-        error,
-        deleteService
-    } = useServices();
+    const user = useAuthStore((state)=>state.user)
+    const { servicesQueryForAdmin } = useServices(user.role);
+
+    const services = servicesQueryForAdmin.data;
 
     const navigate = useNavigate();
 
@@ -24,8 +22,8 @@ function AllServices() {
         }
     };
 
-    if (isLoading) return <p>Loading...</p>;
-    if (isError || !services) return <p>Unable to load service.</p>;
+    if (servicesQueryForAdmin.isLoading) return (<Loader />);
+    if (servicesQueryForAdmin.isError || !services) return <p className="p-10 text-center text-gray-500"> Unable to load service.</p>;
 
 
     return (
@@ -35,7 +33,7 @@ function AllServices() {
 
                     <h1 className='font-bold my-2'>All Services</h1>
 
-                    <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
+                    <div className="overflow-x-auto max-w-4xl bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
                             <thead>
                                 <tr>
@@ -71,8 +69,8 @@ function AllServices() {
                                         })}</td>
 
 
-                                        <td>
-                                            <span className={`p-1 px-2 rounded-lg border-2 ${service.isActive ? 'border-green-300 flex items-center gap-2 max-w-fit' : 'border-yellow-300'}`}>
+                                        <td className="min-w-40">
+                                            <span className={`bg-white p-1 px-2 rounded-lg border-2 ${service.isActive ? 'border-green-300 flex items-center gap-2 max-w-fit' : 'border-yellow-300'}`}>
                                                 {service.isActive && (
                                                     <FaRegCheckCircle />
                                                 )}

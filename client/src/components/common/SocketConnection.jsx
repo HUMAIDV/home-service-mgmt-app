@@ -24,6 +24,7 @@ const SocketConnection = () => {
         return () => {
             socket.off('connect')
             socket.off('connect_error')
+            socket.off('notification')
             socket.disconnect();
         };
     }, [user]);

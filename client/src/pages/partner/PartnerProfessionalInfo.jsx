@@ -24,12 +24,20 @@ const PartnerProfessionalInfo = () => {
 
     const [error, setError] = useState('');
     const [success, setSuccess] = useState(false);
-
+    
     const form = useForm({
         defaultValues: {
-            skills: [],
-            experience: 0,
-            availability: []
+            skills: partner?.skills?.map(skill =>
+                String(typeof skill === 'object' ? skill._id : skill)
+            ) || [],
+
+            experience: partner?.experience ?? 0,
+
+            availability: partner?.availability?.map(item => ({
+                day: item.day,
+                startTime: item.startTime,
+                endTime: item.endTime
+            })) || []
         },
 
         validators: {
@@ -58,25 +66,6 @@ const PartnerProfessionalInfo = () => {
             }
         }
     });
-
-    // Populate form when partner data is fetched
-    useEffect(() => {
-        if (partner) {
-            form.reset({
-                skills: partner.skills?.map(skill =>
-                    typeof skill === 'object' ? skill._id : skill
-                ) || [],
-
-                experience: partner.experience ?? 0,
-
-                availability: partner.availability?.map(item => ({
-                    day: item.day,
-                    startTime: item.startTime,
-                    endTime: item.endTime
-                })) || []
-            });
-        }
-    }, [partner]);
 
     if (isLoading || servicesLoading) {
         return (
@@ -125,16 +114,16 @@ const PartnerProfessionalInfo = () => {
                                 Services you provide
                             </label>
 
-                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                            <div className="flex gap-3 flex-wrap">
+
                                 {services?.map(service => (
                                     <label
                                         key={service._id}
-                                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 p-3 text-sm"
+                                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 p-3 text-sm min-w-fit"
                                     >
                                         <input
                                             type="checkbox"
-                                            checked={field.state.value.includes(service._id)}
-                                            // checked="true"
+                                            checked={field.state.value.includes(service._id.toString())}
                                             onChange={(e) => {
                                                 const updated = e.target.checked
                                                     ? [...field.state.value, service._id]
@@ -147,7 +136,6 @@ const PartnerProfessionalInfo = () => {
                                             }}
                                             className="accent-black"
                                         />
-
                                         {service.name}
                                     </label>
                                 ))}

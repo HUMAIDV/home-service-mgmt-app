@@ -48,7 +48,6 @@ const serviceRequestSchema = new mongoose.Schema({
     
 }, {timestamps: true})
 
-export const ServiceRequest = mongoose.model('ServiceRequest', serviceRequestSchema)
 
 serviceRequestSchema.index(
     { recurringScheduleId: 1, scheduledAt: 1 },
@@ -59,3 +58,5 @@ serviceRequestSchema.index(
         }
     }
 );
+
+export const ServiceRequest = mongoose.model('ServiceRequest', serviceRequestSchema)

@@ -4,13 +4,14 @@ import jwt from 'jsonwebtoken';
 
 configDotenv()
 const appUrl = process.env.APP_URL
+const appUrlLocalhost = process.env.APP_URL_LOCALHOST
 
 let io;
 
 export const initSocket = (httpServer) => {
     io = new Server(httpServer, {
         cors: {
-            origin: appUrl,
+            origin: [appUrl,appUrlLocalhost],
             credentials: true
         }
     })

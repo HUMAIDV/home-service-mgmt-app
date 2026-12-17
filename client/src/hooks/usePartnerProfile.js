@@ -5,7 +5,7 @@ export const usePartnerProfile = () => {
     const queryClient = useQueryClient();
 
     const partnerProfileQuery = useQuery({
-        queryKey: ['partner', 'profile'],
+        queryKey: ['profile'],
         queryFn: async () => {
             const res = await api.get('/partners/profile');
             return res.data;
@@ -19,7 +19,7 @@ export const usePartnerProfile = () => {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: ['partner', 'profile']
+                queryKey: ['profile']
             });
         }
     });

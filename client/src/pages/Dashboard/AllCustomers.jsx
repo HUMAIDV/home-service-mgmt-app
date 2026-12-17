@@ -3,13 +3,15 @@ import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
 import { useServices } from "../../hooks/useServices";
 import DeleteButton from "../../components/common/DeleteButton";
 import { useProfile } from "../../hooks/useProfile";
+import useAuthStore from "../../store/authStore";
 
 function AllCustomers() {
 
-    const { allUsers } = useProfile()
+    const user = useAuthStore((state) => state.user)
 
-    // if (isLoading) return <p>Loading...</p>;
-    // if (isError || !services) return <p>Unable to load service.</p>;
+    const { allUsers } = useProfile(user.role)
+
+    if (!user) return <p className="p-10 text-center text-gray-500"> Unable to load users.</p>;
 
     return (
         <div className='max-w-full m-5 sm:m-15 mt-10'>
@@ -18,7 +20,7 @@ function AllCustomers() {
 
                     <h1 className='font-bold my-2'>All Customers</h1>
 
-                    <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
+                    <div className="overflow-x-auto max-w-4xl bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
                             <thead>
                                 <tr>

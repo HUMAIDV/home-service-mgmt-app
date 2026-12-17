@@ -1,6 +1,5 @@
 import express from 'express'
 import { deleteUser, getUsers, updateUser } from '../controllers/user.js';
-import { validateRequest, validateUser } from '../middleware/validator.js';
 import { authorize, protect } from '../middleware/auth.js';
 
 const router = express.Router();

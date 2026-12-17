@@ -2,33 +2,35 @@ import { Link, useNavigate } from "react-router-dom";
 import DeleteButton from "../components/common/DeleteButton";
 import { useServiceRequests } from "../hooks/useServiceRequest";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
+import useAuthStore from "../store/authStore";
+import Loader from "../components/common/Loader";
+import ChangeStatusButton from "../components/common/ChangeStatusButton";
 
 
 function PendingRequests() {
 
-    const { pendingServiceRequestsForPartner, isLoadingForPendingPartner, isErrorForPendingPartner, acceptServiceRequest } = useServiceRequests();
+    const user = useAuthStore((state) => state.user);
+
+    const { pendingServiceRequestsForPartner, isLoadingForPendingPartner, isErrorForPendingPartner, acceptServiceRequest } = useServiceRequests(user.role);
 
     const handleAccept = async (serviceRequestId) => {
         try {
-            const cf = confirm("Do you want to accept")
-            if (!cf) return;
             await acceptServiceRequest.mutateAsync(serviceRequestId);
-            alert("Successs")
         } catch (error) {
             console.error('Error accepting service request:', error);
         }
     };
 
-    if (isLoadingForPendingPartner) return <p>Loading...</p>;
-    if (isErrorForPendingPartner || !pendingServiceRequestsForPartner) return <p>Unable to load service requests.</p>;
+    if (isLoadingForPendingPartner) return (<Loader />);
+    if (isErrorForPendingPartner || !pendingServiceRequestsForPartner) return <p className="p-10 text-center text-gray-500"> Unable to load service requests.</p>;
     console.log("ForPar", pendingServiceRequestsForPartner)
 
     return (
-        <div className='max-w-full m-5 sm:m-15 mt-10'>
+        <div className='max-w-7xl m-5 sm:mx-18'>
             {pendingServiceRequestsForPartner.length > 0 ? (
                 <>
 
-                    <h1 className='font-bold my-2'>Service Requests</h1>
+                    <h1 className='font-bold my-2'>Pending Requests</h1>
 
                     <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
@@ -72,11 +74,7 @@ function PendingRequests() {
                                             </span>
                                         </td>
                                         <td>
-
-                                            <button className="btn flex items-center gap-2" onClick={() => handleAccept(booking._id)}>
-                                                Accept
-                                            </button>
-
+                                            <ChangeStatusButton label={'Accept'} onChange={handleAccept} id={booking._id}/>
                                         </td>
                                     </tr>
                                 ))}

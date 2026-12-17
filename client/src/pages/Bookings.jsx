@@ -3,21 +3,24 @@ import DeleteButton from "../components/common/DeleteButton";
 import { useServiceRequests } from "../hooks/useServiceRequest";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
 import { useFeedbacks } from "../hooks/useFeedback";
+import useAuthStore from "../store/authStore";
+import Loader from "../components/common/Loader";
+import ChangeStatusButton from "../components/common/ChangeStatusButton";
 
 
 function Bookings() {
 
+    const user = useAuthStore((state) => state.user);
+
     const navigate = useNavigate();
 
-    const { serviceRequestsByUserId, isLoadingByUserId, isErrorByUserId, cancelServiceRequest } = useServiceRequests();
+    const { serviceRequestsByUserId, isLoadingByUserId, isErrorByUserId, cancelServiceRequest } = useServiceRequests(user.role);
+
     const { feedbacks, isLoading, isError, error, deleteFeedback } = useFeedbacks()
 
     const handleCancel = async (serviceRequestId) => {
         try {
-            const cf= confirm(`Are you sure you want to cancel this booking? ${serviceRequestId}`)
-            if(!cf) return;
             await cancelServiceRequest.mutateAsync(serviceRequestId);
-            // navigate('/services');
         } catch (error) {
             console.error('Error deleting service request:', error);
         }
@@ -32,11 +35,11 @@ function Bookings() {
         }
     };
 
-    if (isLoadingByUserId) return <p>Loading...</p>;
-    if (isErrorByUserId || !serviceRequestsByUserId) return <p>Unable to load service requests.</p>;
+    if (isLoadingByUserId) return (<Loader />);
+    if (isErrorByUserId || !serviceRequestsByUserId) return <p className="p-10 text-center text-gray-500"> Unable to load service requests.</p>;
 
     return (
-        <div className='max-w-full m-5 sm:m-15 mt-10'>
+        <div className='max-w-full m-5 sm:m-15 mt-10 md:px-3'>
             {serviceRequestsByUserId.length > 0 ? (
                 <>
 
@@ -50,13 +53,14 @@ function Bookings() {
                                     <th>Scheduled At</th>
                                     <th>Amount</th>
                                     <th>Booking Status</th>
+                                    <th>Partner Details</th>
                                     <th></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {serviceRequestsByUserId?.map((booking, index) => {
                                     const existingFeedback = feedbacks?.find((feedback) => {
-                                        const reqId = feedback.requestId;
+                                        const reqId = feedback.requestId._id;
                                         return reqId?.toString() === booking._id.toString();
                                     });
 
@@ -79,14 +83,19 @@ function Bookings() {
                                             <td>
                                                 <span
                                                     className={`p-1 px-2 rounded-lg border-2 ${booking.status === "completed"
-                                                            ? "border-green-300 flex items-center gap-2 max-w-fit"
-                                                            : "border-yellow-300"
+                                                        ? "border-green-300 flex items-center gap-2 max-w-fit"
+                                                        : "border-yellow-300"
                                                         }`}
                                                 >
                                                     {booking.status === "completed" && <FaRegCheckCircle />}
                                                     {booking?.status?.toUpperCase()}
                                                 </span>
                                             </td>
+                                            {["in-progress", "accepted", "completed"].includes(booking.status) ? (
+                                                <td>
+                                                    {`${booking?.partnerId?.userId?.name} - ${booking?.partnerId?.userId?.contact}`}
+                                                </td>
+                                            ) : (<td>NA</td>)}
 
                                             <td>
                                                 <span className="flex items-center gap-2">
@@ -101,14 +110,10 @@ function Bookings() {
                                                             >
                                                                 <FaRegEdit />
                                                             </Link>
+                                                            {booking.status !== 'accepted' && (
+                                                                <ChangeStatusButton label={'Cancel Booking'} onChange={handleCancel} id={booking._id} />
+                                                            )}
 
-                                                            <button
-                                                                type="button"
-                                                                className="btn flex items-center gap-2"
-                                                                onClick={() => handleCancel(booking._id)}
-                                                            >
-                                                                Cancel Booking
-                                                            </button>
                                                         </>
                                                     ) : (
                                                         booking.status !== "completed" && "NA"
@@ -117,14 +122,14 @@ function Bookings() {
                                                     {booking.status === "completed" &&
                                                         (existingFeedback ? (
                                                             <>
-                                                            <Link
-                                                                to={`edit-feedback/${existingFeedback._id}`}
-                                                                className="btn flex items-center gap-2"
+                                                                <Link
+                                                                    to={`edit-feedback/${existingFeedback._id}`}
+                                                                    className="btn flex items-center gap-2"
                                                                 >
-                                                                Edit Feedback
-                                                            </Link>
-                                                            <DeleteButton onDelete={handleDeleteFeedback} id={existingFeedback._id} />
-                                                                </>
+                                                                    Edit Feedback
+                                                                </Link>
+                                                                <DeleteButton onDelete={handleDeleteFeedback} id={existingFeedback._id} />
+                                                            </>
                                                         ) : (
                                                             <Link
                                                                 to={`${booking._id}/create-feedback`}

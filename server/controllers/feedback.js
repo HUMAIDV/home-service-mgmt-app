@@ -10,6 +10,11 @@ export const createFeedback = async (req, res, next) => {
         if(!serviceRequest){
             return res.status(404).json({message: 'Service request not found'})
         }
+        const existingFeedback = await Feedback.findOne({requestId: serviceRequest._id, customerId: req.user.id})
+
+        if(existingFeedback){
+            return res.status(404).json({message: 'Feedback recorded already'})
+        }
 
         const feedback = await Feedback.create({ customerId: req.user.id, requestId, rating, comment })
         res.status(201).json(feedback)

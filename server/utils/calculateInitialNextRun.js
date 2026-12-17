@@ -44,11 +44,11 @@ export const calculateInitialNextRun = (schedule) => {
 
             const currentDate = nextRun.getDate();
 
+            nextRun.setDate(1);
+
             if (targetDate < currentDate) {
                 nextRun.setMonth(nextRun.getMonth() + 1);
             }
-
-            nextRun.setDate(1);
 
             const lastDay = new Date(
                 nextRun.getFullYear(),
@@ -56,16 +56,20 @@ export const calculateInitialNextRun = (schedule) => {
                 0
             ).getDate();
 
-            if (targetDate > lastDay) {
-                throw new Error('Selected date does not exist in the first scheduled month');
-            }
+            nextRun.setDate(Math.min(targetDate, lastDay));
 
-            nextRun.setDate(targetDate);
             break;
         }
 
         default:
             throw new Error('Invalid recurrence frequency');
+    }
+
+    const now = new Date();
+    if (nextRun <= now) {
+        if (frequency === 'daily') nextRun.setDate(nextRun.getDate() + 1);
+        if (frequency === 'weekly') nextRun.setDate(nextRun.getDate() + 7);
+        if (frequency === 'monthly') nextRun.setMonth(nextRun.getMonth() + 1);
     }
 
     return nextRun;

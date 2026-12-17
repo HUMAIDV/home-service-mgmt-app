@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import useAuthStore from '../../store/authStore'
 import { FaRegUserCircle } from 'react-icons/fa'
 
@@ -14,29 +14,28 @@ const Sidebar = () => {
             <p className='font-bold'>{user?.name || "Username"}</p>
             <p className='bg-gray-200 p-2 rounded-md'>{user?.email || "Email"}</p>
         </div>
-        <div className='flex flex-col p-2 gap-'>
-
-                <Link to={'/dashboard/services/create'} className='hover:bg-gray-200 p-3 rounded-xl'>
+        <div className='flex flex-col p-2'>
+                <NavLink to={'/dashboard/services/create'} className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>Add Service</button>
-                </Link>
-                <Link to={'/dashboard/customers'} className='hover:bg-gray-200 p-3 rounded-xl'>
+                </NavLink>
+                <NavLink to={'/dashboard/customers'} className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>All Customers</button>
-                </Link>
-                <Link to={'/dashboard/partners'} className='hover:bg-gray-200 p-3 rounded-xl'>
+                </NavLink>
+                <NavLink to={'/dashboard/partners'} className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>All Partners</button>
-                </Link>
-                <Link to={'/dashboard/services'} className='hover:bg-gray-200 p-3 rounded-xl'>
+                </NavLink>
+                <NavLink to={'/dashboard/services'} end className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>All Services</button>
-                </Link>
-                <Link to={'/dashboard/bookings'} className='hover:bg-gray-200 p-3 rounded-xl'>
+                </NavLink>
+                <NavLink to={'/dashboard/bookings'} className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>All Bookings</button>
-                </Link>
-                <Link to={'/dashboard/schedules'} className='hover:bg-gray-200 p-3 rounded-xl'>
+                </NavLink>
+                <NavLink to={'/dashboard/schedules'} className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>All Schedules</button>
-                </Link>
-                <Link to={'/dashboard/feedbacks'} className='hover:bg-gray-200 p-3 rounded-xl'>
+                </NavLink>
+                <NavLink to={'/dashboard/feedbacks'} className={({isActive})=>`hover:bg-gray-200 p-3 rounded-xl ${isActive ? 'bg-gray-200 font-bold' : ''}`}>
                     <button>All Feedbacks</button>
-                </Link>
+                </NavLink>
                 
             </div>
     </div>

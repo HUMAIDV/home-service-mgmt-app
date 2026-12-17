@@ -7,6 +7,7 @@ import { useServices } from '../../hooks/useServices';
 import { serviceSchema } from '../../schemas/serviceSchema';
 import { feedbackSchema } from '../../schemas/feedbackSchema';
 import { useFeedbackById, useFeedbacks } from '../../hooks/useFeedback';
+import Loader from './Loader';
 
 function EditFeedback() {
     const { id } = useParams();
@@ -44,7 +45,7 @@ function EditFeedback() {
         }
     });
 
-    // if(feedbackById.isLoading) return <p>Loading...</p>
+    if(feedbackById.isLoading) return (<Loader />)
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-white px-4">

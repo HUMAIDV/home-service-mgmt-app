@@ -16,6 +16,7 @@ export const getPartnerProfile = async (req, res, next) => {
         if (!partner) {
             return res.status(404).json({ message: 'Partner profile not found' })
         }
+        
         res.status(200).json(partner)
     } catch (error) {
         next(error);

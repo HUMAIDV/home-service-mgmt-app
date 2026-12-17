@@ -65,7 +65,7 @@ function CreateBooking() {
     if (isLoading) return <p>Loading service...</p>;
 
     if (isError || !service) {
-        return <p>Unable to load service.</p>;
+        return <p className="p-10 text-center text-gray-500">Unable to load service.</p>;
     }
 
     const inputClass =

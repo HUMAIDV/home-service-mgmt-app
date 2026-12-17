@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useRecurringSchedules } from "../hooks/useRecurringSchedule";
 import { FaRegCheckCircle, FaRegEdit, FaRegTrashAlt } from "react-icons/fa"
 import DeleteButton from "../components/common/DeleteButton";
+import Loader from "../components/common/Loader";
 
 
 function Schedules() {
@@ -20,11 +21,11 @@ function Schedules() {
         }
     };
 
-    if (isLoading) return <p>Loading...</p>;
-    if (isError || !recurringSchedules) return <p>Unable to load service requests.</p>;
+    if (isLoading) return (<Loader />);
+    if (isError || !recurringSchedules) return <p className="p-10 text-center text-gray-500"> Unable to load service requests.</p>;
 
     return (
-        <div className='max-w-full m-5 sm:m-15 mt-10'>
+        <div className='max-w-full m-5 sm:m-15 mt-10 md:px-3'>
             {recurringSchedules.length > 0 ? (
                 <>
 

@@ -49,11 +49,11 @@ export const createRequest = async (req, res, next) => {
 export const getRequests = async (req, res, next) => {
     try {
         const serviceRequests = await ServiceRequest.find().populate('serviceId').populate('customerId').populate({
-    path: 'partnerId',
-    populate: {
-      path: 'userId',
-    }
-  });
+            path: 'partnerId',
+            populate: {
+                path: 'userId',
+            }
+        });
         res.status(200).json(serviceRequests)
     } catch (error) {
         next(error);
@@ -61,12 +61,12 @@ export const getRequests = async (req, res, next) => {
 }
 export const getRequestsByUserId = async (req, res, next) => {
     try {
-        const serviceRequests = await ServiceRequest.find({customerId: req.user.id}).populate('serviceId').populate('customerId').populate({
-    path: 'partnerId',
-    populate: {
-      path: 'userId',
-    }
-  });
+        const serviceRequests = await ServiceRequest.find({ customerId: req.user.id }).populate('serviceId').populate('customerId').populate({
+            path: 'partnerId',
+            populate: {
+                path: 'userId',
+            }
+        });
         res.status(200).json(serviceRequests)
     } catch (error) {
         next(error);
@@ -85,7 +85,6 @@ export const getPendingRequestsForPartners = async (req, res, next) => {
                 message: 'Partner not verified'
             });
         }
-
         const serviceRequests = await ServiceRequest.find({ partnerId: null, serviceId: { $in: partner.skills }, status: 'pending' }).populate('serviceId').populate('customerId')
         res.status(200).json(serviceRequests)
     } catch (error) {
@@ -107,7 +106,7 @@ export const getAcceptedRequestsForPartners = async (req, res, next) => {
             });
         }
 
-        const serviceRequests = await ServiceRequest.find({ partnerId: partner._id, serviceId: { $in: partner.skills }, status: { $in: ['accepted', 'in-progress', 'completed'] } }).populate('serviceId').populate('customerId')
+        const serviceRequests = await ServiceRequest.find({ partnerId: partner._id, status: { $in: ['accepted', 'in-progress', 'completed'] } }).populate('serviceId').populate('customerId')
         res.status(200).json(serviceRequests)
     } catch (error) {
         next(error);

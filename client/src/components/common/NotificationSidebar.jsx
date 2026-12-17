@@ -21,19 +21,15 @@ const NotificationSidebar = () => {
         }
     };
 
-    console.log("Notf", notifications)
-
     return (
         <>
             {/* Notification Bell */}
             <button
                 onClick={() => setVisible(true)}
-                className="relative flex items-center justify-center rounded-full p-2 hover:bg-gray-100 transition border-2 border-gray-500"
+                className="relative flex items-center justify-center rounded-full p-2 hover:bg-gray-100 transition border-2 border-black"
                 aria-label="Open notifications"
             >
-                {/* <span className="icon-[tabler--bell] size-6" /> */}
                 <FaBell />
-                {/* Notify */}
 
                 {unreadCount > 0 && (
                     <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] text-black">
@@ -114,11 +110,6 @@ const NotificationSidebar = () => {
                                     className={`flex gap-3 border-b border-gray-100 px-5 py-4 transition hover:bg-gray-50 ${!notification.isRead ? 'bg-gray-50' : ''
                                         }`}
                                 >
-                                    {/* Notification Icon */}
-                                    {/* <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-100">
-                                        <span className="icon-[tabler--bell] size-5 text-gray-700" />
-                                    </div> */}
-
                                     {/* Notification Content */}
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-start justify-between gap-2">

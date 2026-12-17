@@ -21,13 +21,12 @@ function Register() {
     const navigate = useNavigate();
 
     const register = useAuthStore((state) => state.register);
-    const user = useAuthStore((state) => state.user);
 
     const { services, isLoading, isError } = useServices()
 
     const availableSkills = services;
 
-    const { Field, handleSubmit, Subscribe, state } = useForm({
+    const { Field, handleSubmit, Subscribe } = useForm({
         defaultValues: {
             name: '',
             email: '',
@@ -59,14 +58,14 @@ function Register() {
                 const { confirmPassword, ...payload } = value;
 
                 let res;
-
+                
+                if (payload.role === 'partner') {
+                    res = await register(payload);
+                }
                 if (payload.role === 'customer') {
                     delete payload.skills;
                     delete payload.experience;
                     delete payload.availability;
-                    res = await register(payload);
-                }
-                if (payload.role === 'partner') {
                     res = await register(payload);
                 }
                 setError('');
@@ -83,8 +82,8 @@ function Register() {
         }
     });
 
-    if (isLoading) return (<p>Loading skills...</p>)
-    if (isError || !services) return (<p>Unable to load skills.</p>)
+    if (isLoading) return (<Loader />)
+    if (isError || !services) return (<p className="p-10 text-center text-gray-500"> Unable to load.</p>)
 
 
     return (
@@ -98,7 +97,7 @@ function Register() {
                     </h1>
 
                     <p className="text-gray-500 mt-2">
-                        Sign Up to continue.{user && user.name}
+                        Sign Up to continue.
                     </p>
                 </div>
 
@@ -426,17 +425,17 @@ function Register() {
                                                 <div className="grid grid-cols-2 gap-3">
                                                     {availableSkills.map((skill) => {
                                                         const selected = field.state.value || [];
-                                                        const isSelected = selected.includes(skill.id);
+                                                        const isSelected = selected.includes(skill._id);
 
                                                         return (
                                                             <button
-                                                                key={skill.id}
+                                                                key={skill._id}
                                                                 type="button"
                                                                 onClick={() => {
                                                                     field.handleChange(
                                                                         isSelected
-                                                                            ? selected.filter(id => id !== skill.id)
-                                                                            : [...selected, skill.id]
+                                                                            ? selected.filter(id => id !== skill._id)
+                                                                            : [...selected, skill._id]
                                                                     );
                                                                 }}
                                                                 className={`p-3 rounded-lg border text-sm font-medium transition ${isSelected
@@ -494,7 +493,6 @@ function Register() {
                                     {/* Availability */}
                                     <Field name="availability">
                                         {(field) => {
-                                            // console.log("Fild", field)
                                             const selectedDays = field.state.value || [];
 
                                             const toggleDay = (day) => {

@@ -2,22 +2,22 @@ import { Link, useNavigate } from "react-router-dom";
 import { useRecurringSchedules } from "../../hooks/useRecurringSchedule";
 import { FaRegCheckCircle, FaRegEdit, FaRegTrashAlt } from "react-icons/fa"
 import DeleteButton from "../../components/common/DeleteButton";
+import Loader from "../../components/common/Loader";
 
 
 function AllSchedules() {
     const { recurringSchedules, isLoading, isError } = useRecurringSchedules();
 
-    if (isLoading) return <p>Loading...</p>;
-    if (isError || !recurringSchedules) return <p>Unable to load schedules.</p>;
+    if (isLoading) return (<Loader />);
+    if (isError || !recurringSchedules) return <p className="p-10 text-center text-gray-500"> Unable to load schedules.</p>;
     
     return (
         <div className='max-w-full m-5 sm:m-15 mt-10'>
             {recurringSchedules.length > 0 ? (
                 <>
-
                     <h1 className='font-bold my-2'>All Schedules</h1>
 
-                    <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
+                    <div className="overflow-x-scroll max-w-4xl bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
                             <thead>
                                 <tr>

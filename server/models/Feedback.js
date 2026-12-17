@@ -15,7 +15,7 @@ const feedbackSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "ServiceRequest",
         required: true,
-        unique: true
+        // unique: true
     },
     rating: {
         type: Number,

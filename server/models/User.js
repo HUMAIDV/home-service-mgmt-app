@@ -21,7 +21,6 @@ const userSchema = new mongoose.Schema({
     },
     contact: {
         type: String,
-        // type:Number,
         required: true
     },
     role: {

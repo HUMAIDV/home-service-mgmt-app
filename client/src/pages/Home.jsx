@@ -4,6 +4,9 @@ import useAuthStore from '../store/authStore';
 import BottomNavbar from '../components/layout/BottomNavbar';
 import { useServices } from '../hooks/useServices';
 import { useFeedbacks } from '../hooks/useFeedback';
+import Loader from '../components/common/Loader';
+import useQueryStore from '../store/queryStore';
+import { MdHighQuality, MdPieChart, MdVerified, MdWorkspacePremium } from 'react-icons/md';
 
 // const categories = [
 //     { name: 'Cleaning', icon: '✧' },
@@ -47,7 +50,9 @@ const popularServices = [
 
 function Home() {
 
-    const user = useAuthStore((state) => state.user)
+    const user = useAuthStore((state) => state.user);
+    const setSearch = useQueryStore((state) => state.setSearch);
+    const setSelectedCategory = useQueryStore((state) => state.setSelectedCategory);
 
     const { services, isLoading, isError } = useServices()
     const { feedbacks } = useFeedbacks()
@@ -57,12 +62,12 @@ function Home() {
     const popularServices = services?.slice(0, 5);
 
 
-    if (isLoading) return (<p>Loading...</p>)
-    if (isError || !services) return (<p>Unable to load services...</p>)
+    if (isLoading) return (<Loader />)
+    if (isError || !services) return (<p className="p-10 text-center text-gray-500"> Unable to load services...</p>)
 
     return (
         <>
-            <div className="min-h-screen bg-white text-black pb-24 md:pb-0">
+            <div className="min-h-screen bg-white text-black md:pb-0">
 
                 <main className="max-w-7xl mx-auto px-5 md:px-8">
 
@@ -102,12 +107,13 @@ function Home() {
                                 <input
                                     type="text"
                                     placeholder="What service do you need?"
-                                    className="flex-1 min-w-0 py-3 outline-none text-sm bg-transparent"
+                                    className="flex-1 min-w-0 sm:py-3 outline-none text-xs sm:text-sm bg-transparent"
+                                    onChange={(e)=>setSearch(e.target.value)}
                                 />
 
                                 <Link
                                     to="/services"
-                                    className="bg-black text-white px-5 py-3 rounded-xl text-sm font-semibold"
+                                    className="bg-black text-white px-5 py-2 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold"
                                 >
                                     Search
                                 </Link>
@@ -137,12 +143,13 @@ function Home() {
 
                         </div>
 
-                        <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
 
                             {categories.map((category) => (
                                 <Link
                                     to="/services"
                                     key={category}
+                                    onClick={()=>setSelectedCategory(category)}
                                     className="border border-gray-200 rounded-2xl p-4 flex flex-col items-center gap-3 hover:bg-black hover:text-white hover:border-black transition group"
                                 >
                                     <span className="text-xs sm:text-sm font-semibold text-center">
@@ -190,11 +197,11 @@ function Home() {
                                         className="border border-gray-200 rounded-2xl overflow-hidden hover:shadow-md transition"
                                     >
                                         <Link to={`/services/${service._id}`} className="h-40 bg-gray-100 flex items-center justify-center">
-                                            <img src={service.image || '/default_service.webp'} alt={service.image} onError={(e) => {
+                                            <img src={service.image || '/default-service-image.jpeg'} alt={service.image} onError={(e) => {
                                                 e.currentTarget.onerror = null;
-                                                e.currentTarget.src = '/default_service.webp';
+                                                e.currentTarget.src = '/default-service-image.jpeg';
                                             }}
-                                             className='object-cover w-full h-full' />
+                                                className='object-cover w-full h-full' />
 
                                         </Link>
 
@@ -249,32 +256,32 @@ function Home() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-10">
 
-                                <div>
-                                    <span className="text-3xl">✓</span>
-                                    <h3 className="font-semibold mt-3">
+                                <div className='bg-white p-4 text-black rounded-xl flex flex-col items-center'>
+                                    <span className="text-5xl md:text-7xl"><MdVerified /></span>
+                                    <h3 className="font-semibold mt-3 text-center">
                                         Verified Professionals
                                     </h3>
-                                    <p className="text-sm text-gray-400 mt-2">
+                                    <p className="text-sm text-gray-400 mt-2 text-center">
                                         Skilled service providers you can trust.
                                     </p>
                                 </div>
 
-                                <div>
-                                    <span className="text-3xl">◷</span>
-                                    <h3 className="font-semibold mt-3">
+                                <div className='bg-white p-4 text-black rounded-xl flex flex-col items-center'>
+                                    <span className="text-5xl md:text-7xl"><MdPieChart /></span>
+                                    <h3 className="font-semibold mt-3 text-center">
                                         Easy Scheduling
                                     </h3>
-                                    <p className="text-sm text-gray-400 mt-2">
+                                    <p className="text-sm text-gray-400 mt-2 text-center">
                                         Book services at a time that suits you.
                                     </p>
                                 </div>
 
-                                <div>
-                                    <span className="text-3xl">◇</span>
-                                    <h3 className="font-semibold mt-3">
+                                <div className='bg-white p-4 text-black rounded-xl flex flex-col items-center'>
+                                    <span className="text-5xl md:text-7xl"><MdWorkspacePremium /></span>
+                                    <h3 className="font-semibold mt-3 text-center">
                                         Quality Experience
                                     </h3>
-                                    <p className="text-sm text-gray-400 mt-2">
+                                    <p className="text-sm text-gray-400 mt-2 text-center">
                                         Convenient booking and service tracking.
                                     </p>
                                 </div>

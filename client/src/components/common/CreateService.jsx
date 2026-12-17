@@ -44,7 +44,7 @@ function CreateService() {
     });
 
     return (
-        <div className="m-5 sm:ml-20 sm:mt-20 bg- w-md">
+        <div className="m-5 sm:ml-15 sm:mt-20 w-md">
 
             <div className="w-full max-w-md">
 

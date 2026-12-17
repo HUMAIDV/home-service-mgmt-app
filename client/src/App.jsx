@@ -33,59 +33,108 @@ import CreateFeedback from './components/common/CreateFeedback';
 import EditFeedback from './components/common/EditFeedback';
 import AllFeedbacks from './pages/Dashboard/AllFeedbacks';
 import MainLayout from './components/layout/MainLayout';
+import Loader from './components/common/Loader';
 
 function App() {
   const checkAuth = useAuthStore((state) => state.checkAuth);
   const loading = useAuthStore((state) => state.loading);
   const user = useAuthStore((state) => state.user);
 
-  const location = useLocation();
-  const hideNavbarRoutes = ['/login', '/register', '/dashboard', '/dashboard/*'];
-  const showNavbar = !hideNavbarRoutes.includes(location.pathname);
-
   useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
+      checkAuth();
+  }, []);
 
   if (loading) {
-    return <div>Checking authentication...</div>;
+    return (<Loader />);
   }
 
   return (
     <>
       <SocketConnection />
       <Routes>
-        
-          {/* Public routes */}
-          <Route element={<PublicRoute />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+        {/* Add verify partner & Add completed at on mark as complete */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
+        {/* Fix form error display */}
 
-          </Route>
-          
+        {/* Public routes */}
+        <Route element={<PublicRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Route>
+
         <Route element={<MainLayout />}>
-          {/* Default route */}
+          {/* Default routes */}
           <Route path="*" element={<Navigate to="/" replace />} />
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services user={user} />} />
           <Route path="/services/:id" element={<ServiceDetails user={user} />} />
 
-          <Route path="/profile" element={<Profile />} />
-
+          <Route element={<ProtectedRoute allowedRoles={['customer', 'partner', 'admin']} />}>
+            <Route path="/profile" element={<Profile />} />
+          </Route>
 
           {/* Customer routes */}
           <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
             <Route
               path="/bookings"
               element={<Bookings />}
-            />
-            <Route
-              path="/bookings/:id/create-feedback"
-              element={<CreateFeedback />}
-            />
-            <Route
-              path="/bookings/edit-feedback/:id"
-              element={<EditFeedback />}
             />
             <Route
               path="/schedules"
@@ -103,15 +152,18 @@ function App() {
               path="/schedules/:id/edit"
               element={<EditSchedule />}
             />
-
+            <Route
+              path="/bookings/:id/create-feedback"
+              element={<CreateFeedback />}
+            />
+            <Route
+              path="/bookings/edit-feedback/:id"
+              element={<EditFeedback />}
+            />
           </Route>
 
           {/* Partner routes */}
           <Route element={<ProtectedRoute allowedRoles={['partner']} />}>
-            <Route
-              path="/partner/dashboard"
-              element={<div>Partner Dashboard</div>}
-            />
             <Route
               path="/pending-requests"
               element={<PendingRequests />}
@@ -120,7 +172,6 @@ function App() {
               path="/accepted-requests"
               element={<AcceptedRequests />}
             />
-
           </Route>
         </Route>
 

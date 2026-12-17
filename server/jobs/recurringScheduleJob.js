@@ -3,8 +3,10 @@ import { RecurringSchedule } from '../models/RecurringSchedule.js'
 import { calculateNextRun } from '../utils/recurringScheduleUtils.js'
 import { ServiceRequest } from '../models/ServiceRequest.js'
 
-cron.schedule('* * * * *', async () => {
+cron.schedule('0 8 * * *', async () => {
     await processRecurringSchedule();
+}, {
+    timezone: 'Asia/Kolkata'
 })
 
 export const processRecurringSchedule = async () => {
@@ -13,7 +15,6 @@ export const processRecurringSchedule = async () => {
         console.log("Checking schedules...")
 
         const schedules = await RecurringSchedule.find({ isActive: true, nextRunAt: { $lte: new Date() } }).populate('serviceId').populate('customerId')
-
 
         for (const schedule of schedules) {
             try {

@@ -71,7 +71,7 @@ console.log("Attempting", value)
     if (isLoading) return <p>Loading service request...</p>;
 
     if (isError || !serviceRequest) {
-        return <p>Unable to load service request.</p>;
+        return <p className="p-10 text-center text-gray-500"> Unable to load service request.</p>;
     }
 
     const inputClass =

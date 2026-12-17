@@ -28,7 +28,6 @@ function EditSchedule() {
         return isNaN(date.getTime()) ? fallback : date.toISOString().split('T')[0];
     };
 
-
     const { Field, handleSubmit, Subscribe, state } = useForm({
         defaultValues: {
             frequency: schedule?.frequency || 'daily',
@@ -69,7 +68,7 @@ function EditSchedule() {
     if (isLoading) return <p>Loading schedule...</p>;
 
     if (isError || !schedule) {
-        return <p>Unable to load schedule.</p>;
+        return <p className="p-10 text-center text-gray-500"> Unable to load schedule.</p>;
     }
 
     const inputClass =

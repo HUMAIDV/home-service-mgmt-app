@@ -5,6 +5,7 @@ import { useForm } from '@tanstack/react-form';
 import { serviceSchema } from '../../schemas/serviceSchema';
 import api from '../../services/api';
 import { useServiceById, useServices } from '../../hooks/useServices';
+import Loader from './Loader';
 
 function EditService() {
 
@@ -53,7 +54,7 @@ function EditService() {
     });
 
     if (isLoading) {
-        return <div>Loading...</div>;
+        return (<Loader />)
     }
 
     return (

@@ -2,32 +2,34 @@ import { Link, useNavigate } from "react-router-dom";
 import DeleteButton from "../components/common/DeleteButton";
 import { useServiceRequests } from "../hooks/useServiceRequest";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
+import useAuthStore from "../store/authStore";
+import Loader from "../components/common/Loader";
+import ChangeStatusButton from "../components/common/ChangeStatusButton";
 
 
 function AcceptedRequests() {
-    const { acceptedServiceRequestsForPartner, isLoadingForAcceptedPartner, isErrorForAcceptedPartner, updateServiceRequestStatus } = useServiceRequests();
+    const user = useAuthStore((state) => state.user);
+
+    const { acceptedServiceRequestsForPartner, isLoadingForAcceptedPartner, isErrorForAcceptedPartner, updateServiceRequestStatus } = useServiceRequests(user.role);
 
     const handleStatus = async (serviceRequestId, status) => {
         try {
-            const cf = confirm(`Do you want to change status to ${status}`)
-            if (!cf) return;
-            await updateServiceRequestStatus.mutateAsync({ id:serviceRequestId, status });
-            alert("Successs")
+            await updateServiceRequestStatus.mutateAsync({ id: serviceRequestId, status });
         } catch (error) {
             console.error('Error update service request status:', error);
         }
     };
 
-    if (isLoadingForAcceptedPartner) return <p>Loading...</p>;
-    if (isErrorForAcceptedPartner || !acceptedServiceRequestsForPartner) return <p>Unable to load service requests.</p>;
+    if (isLoadingForAcceptedPartner) return (<Loader />);
+    if (isErrorForAcceptedPartner || !acceptedServiceRequestsForPartner) return <p className="p-10 text-center text-gray-500"> Unable to load service requests.</p>;
     console.log("ForPar", acceptedServiceRequestsForPartner)
 
     return (
-        <div className='max-w-full m-5 sm:m-15 mt-10'>
+        <div className='max-w-7xl m-5 sm:mx-18'>
             {acceptedServiceRequestsForPartner.length > 0 ? (
                 <>
 
-                    <h1 className='font-bold my-2'>Service Requests</h1>
+                    <h1 className='font-bold my-2'>Accepted Requests</h1>
 
                     <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
@@ -67,35 +69,24 @@ function AcceptedRequests() {
                                         <td>{`${booking?.address?.street}, ${booking?.address?.city} - ${booking?.address?.pincode}`}</td>
                                         <td>{`${booking?.customerId?.name} - ${booking?.customerId?.contact}`}</td>
 
-                                        <td>
+                                        <td className="min-w-40">
+
                                             <span className={`p-1 px-2 rounded-lg border-2 ${booking.status === 'completed' ? 'border-green-300 flex items-center gap-2 max-w-fit' : 'border-yellow-300'}`}>
-                                                {booking.status === 'paid' && (
+                                                {booking.status === 'completed' && (
                                                     <FaRegCheckCircle />
                                                 )}
                                                 {booking?.status?.toUpperCase()}
                                             </span>
                                         </td>
-                                        <td>
+                                        <td className="min-w-50">
                                             {booking.status === 'accepted' && (
-                                                <button
-                                                    type="button"
-                                                    className="btn flex items-center gap-2"
-                                                    onClick={() => handleStatus(booking._id, 'in-progress')}
-                                                >
-                                                    Start Job
-                                                </button>
+                                                <ChangeStatusButton label={'Start Job'} onChange={handleStatus} id={booking._id} newStatus={'in-progress'} />
                                             )}
 
                                             {booking.status === 'in-progress' && (
-                                                <button
-                                                    type="button"
-                                                    className="btn flex items-center gap-2"
-                                                    onClick={() => handleStatus(booking._id, 'completed')}
-                                                >
-                                                    Mark Completed
-                                                </button>
+                                                <ChangeStatusButton label={'Mark Complete'} onChange={handleStatus} id={booking._id} newStatus={'completed'} />
                                             )}
-
+                                            {booking.status === 'completed' && ('NA')}
                                         </td>
                                     </tr>
                                 ))}

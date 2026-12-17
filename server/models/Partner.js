@@ -50,7 +50,7 @@ const partnerSchema = new mongoose.Schema({
     },
     verificationStatus: {
         type: String,
-        enum: ['pending', 'verified', 'rejected'],
+        enum: ['pending', 'verified'],
         default: 'pending'
     },
     isActive: {

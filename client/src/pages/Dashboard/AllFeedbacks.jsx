@@ -3,13 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import { useServices } from "../../hooks/useServices";
 import DeleteButton from "../../components/common/DeleteButton";
 import { useFeedbacks } from "../../hooks/useFeedback";
+import Loader from "../../components/common/Loader";
 
 function AllFeedbacks() {
 
     const { feedbacks, isLoading, isError, error } = useFeedbacks()
 
-    if (isLoading) return <p>Loading...</p>;
-    if (isError || !feedbacks) return <p>Unable to load service.</p>;
+    if (isLoading) return (<Loader />);
+    if (isError || !feedbacks) return <p className="p-10 text-center text-gray-500"> Unable to load service.</p>;
 
 
     return (
@@ -19,7 +20,7 @@ function AllFeedbacks() {
 
                     <h1 className='font-bold my-2'>All Feedbacks</h1>
 
-                    <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
+                    <div className="overflow-x-auto max-w-4xl bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
                             <thead>
                                 <tr>

@@ -55,6 +55,7 @@ import { createServer } from 'http';
 import app from './app.js';
 import { connectDB } from './config/db.js';
 import { initSocket } from './config/socket.js';
+import './jobs/recurringScheduleJob.js';
 
 configDotenv();
 

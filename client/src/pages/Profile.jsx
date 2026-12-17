@@ -208,7 +208,7 @@ const Profile = () => {
                 {/* Personal Information */}
                 <div className="rounded-2xl border border-gray-200 p-6">
 
-                    <div className="mb-6 flex items-center justify-between">
+                    <div className="mb-6 flex items-center justify-between flex-wrap gap-5">
                         <div>
                             <h2 className="text-lg font-semibold">
                                 Personal Information
@@ -347,10 +347,9 @@ const Profile = () => {
                 </div>
 
                 {/* Saved Addresses - Customers */}
-                {/* {user.role === 'customer' && ( */}
                     <div className="mt-6 rounded-2xl border border-gray-200 p-6">
 
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between flex-wrap gap-5">
                             <div>
                                 <h2 className="text-lg font-semibold">
                                     Saved Addresses
@@ -377,13 +376,13 @@ const Profile = () => {
                                         key={address._id}
                                         className="rounded-xl border border-gray-200 p-4"
                                     >
-                                        <div className="flex items-start justify-between gap-3">
+                                        <div className="flex items-start justify-between flex-wrap gap-5">
                                             <div>
                                                 <p className="font-medium">
                                                     {address.label}
                                                 </p>
 
-                                                <p className="mt-1 text-sm text-gray-600">
+                                                <p className="mt-1 text-sm text-gray-600 max-w-sm">
                                                     {address.street}, {address.city},
                                                     {' '}{address.state} - {address.pincode}
                                                 </p>

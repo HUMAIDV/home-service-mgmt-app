@@ -40,15 +40,13 @@ function ScheduleForm() {
         onSubmit: async ({ value, formApi }) => {
             try {
                 setError('');
-                console.log("attempting")
                 const res = await createRecurringSchedule.mutateAsync({
                     serviceId: service._id,
                     ...value
                 });
-                console.log("response", res)
                 if (res) {
                     formApi.reset();
-                    navigate('/');
+                    navigate('/schedules');
                 }
             } catch (error) {
                 console.log(error)
@@ -63,7 +61,7 @@ function ScheduleForm() {
     if (isLoading) return <p>Loading service...</p>;
 
     if (isError || !service) {
-        return <p>Unable to load service.</p>;
+        return <p className="p-10 text-center text-gray-500"> Unable to load service.</p>;
     }
 
     const inputClass =

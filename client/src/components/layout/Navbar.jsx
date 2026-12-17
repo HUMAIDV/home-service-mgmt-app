@@ -1,8 +1,9 @@
-import { Link } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import useAuthStore from "../../store/authStore"
 import LogoutButton from "../common/LogoutButton"
 import NotificationsSidebar from "../common/NotificationSidebar"
 import { FaRegUserCircle, FaUser, FaUserAlt, FaUserCircle } from "react-icons/fa"
+import { MdAccountCircle, MdOutlineAccountCircle } from "react-icons/md"
 
 function Navbar() {
 
@@ -13,22 +14,22 @@ function Navbar() {
             <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
 
                 <Link to="/" className="text-2xl font-bold tracking-tight">
-                    HomeSerrve<span className="text-gray-400">.</span>
+                    HomeServe<span className="text-gray-400">.</span>
                 </Link>
 
                 <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-                    <Link to="/" className="text-black">Home</Link>
-                    <Link to="/services" className="hover:text-black">Explore</Link>
+                    <NavLink to="/" className="text-black">Home</NavLink>
+                    <NavLink to="/services" className="hover:text-black">Explore</NavLink>
                     {(user && user.role === 'partner') && (
                         <>
-                        <Link to="/pending-requests" className="text-black">Pending Requests</Link>
-                        <Link to="/accepted-requests" className="text-black">Accepted Requests</Link>
+                        <NavLink to="/pending-requests" className="text-black">Pending Requests</NavLink>
+                        <NavLink to="/accepted-requests" className="text-black">Accepted Requests</NavLink>
                         </>
                     )}
                     {(user && user.role === 'customer') && (
                         <>
-                        <Link to="/bookings" className="text-black">My Bookings</Link>
-                        <Link to="/schedules" className="text-black">My Schedules</Link>
+                        <NavLink to="/bookings" className="text-black">My Bookings</NavLink>
+                        <NavLink to="/schedules" className="text-black">My Schedules</NavLink>
                         </>
                     )}
 
@@ -36,7 +37,7 @@ function Navbar() {
                 {user ? (
                     <div className="flex items-center gap-3">
                         <NotificationsSidebar />
-                        <Link to='/profile' className="hidden sm:block text-sm font-medium"><FaUserCircle size={35} /></Link>
+                        <NavLink to='/profile' className="hidden sm:block text-sm font-medium profile-icon"><MdOutlineAccountCircle id="inactive" size={40}/><MdAccountCircle id="active" className="hidden" size={40} /></NavLink>
                         <LogoutButton />
                     </div>
                 ) : (

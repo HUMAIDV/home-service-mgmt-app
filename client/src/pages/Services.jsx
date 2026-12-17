@@ -6,11 +6,15 @@ import BottomNavbar from '../components/layout/BottomNavbar';
 import api from '../services/api';
 import { useServices } from '../hooks/useServices';
 import { useFeedbacks } from '../hooks/useFeedback';
+import Loader from '../components/common/Loader';
+import useQueryStore from '../store/queryStore';
 
 function Services() {
 
-    const [search, setSearch] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('All');
+    const { search, selectedCategory, setSearch, setSelectedCategory } = useQueryStore();
+
+    // const [search, setSearch] = useState('');
+    // const [selectedCategory, setSelectedCategory] = useState('All');
     const [sortBy, setSortBy] = useState('default');
 
     const {
@@ -49,8 +53,6 @@ function Services() {
             result.sort((a, b) => a.basePrice - b.basePrice);
         } else if (sortBy === 'price-high') {
             result.sort((a, b) => b.basePrice - a.basePrice);
-        } else if (sortBy === 'rating') {
-            result.sort((a, b) => b.rating - a.rating);
         }
 
         return result;
@@ -62,17 +64,16 @@ function Services() {
         setSortBy('default');
     };
 
-    if (isLoading) return <p>Loading services...</p>;
+    if (isLoading) return (<Loader />);
 
     if (isError) {
-        return <p>{error.response?.data?.message || 'Failed to load services'}</p>;
+        return <p className="p-10 text-center text-gray-500">{error.response?.data?.message || 'Failed to load services'}</p>;
     }
-
 
     return (
         <div className="min-h-screen bg-white text-black pb-24">
 
-            <main className="max-w-7xl mx-auto px-5 py-8">
+            <main className="max-w-7xl mx-auto px-5 md:px-8 py-8">
 
                 {/* Heading */}
                 <section>
@@ -146,7 +147,6 @@ function Services() {
                         <option value="default">Sort by</option>
                         <option value="price-low">Price: Low to High</option>
                         <option value="price-high">Price: High to Low</option>
-                        <option value="rating">Top Rated</option>
                     </select>
                 </section>
 
@@ -165,9 +165,10 @@ function Services() {
                                 className="border border-gray-200 rounded-2xl overflow-hidden hover:shadow-md transition"
                             >
                                 <Link to={`/services/${service._id}`} className="h-40 bg-gray-100 flex items-center justify-center">
-                                    <img src={service.image || '/default_service.webp'} alt={service.image} onError={(e) => {
+                                    <img src={service.image || '/default-service-image.png'} alt={service.image} onError={(e) => {
                                         e.currentTarget.onerror = null;
-                                        e.currentTarget.src = '/default_service.webp';
+                                        e.currentTarget.src = '/default-service-image.jpeg';
+                                        // e.currentTarget.width = 1;
                                     }}
                                         className='object-cover w-full h-full' />
                                 </Link>

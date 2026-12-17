@@ -3,6 +3,7 @@ import useAuthStore from '../store/authStore';
 import Navbar from '../components/layout/Navbar';
 import { useServices } from '../hooks/useServices';
 import { useFeedbacks } from '../hooks/useFeedback';
+import Loader from '../components/common/Loader';
 
 function ServiceDetails() {
     const { id } = useParams();
@@ -28,7 +29,7 @@ function ServiceDetails() {
 
     const rating = ratings?.reduce((sum, current) => sum + current, 0) / ratings?.length;
 
-    if (isLoading) return <p>Loading services...</p>;
+    if (isLoading) return (<Loader />);
 
     if (isError || !service) {
         return (
@@ -79,9 +80,9 @@ function ServiceDetails() {
                     <div className="h-64 md:h-80 bg-gray-100 rounded-3xl flex items-center justify-center overflow-hidden">
                         <span className="text-7xl text-gray-400">
                             {/* {service.icon} */}
-                            <img src={service.image || '/default_service.webp'} alt={service.image} onError={(e) => {
+                            <img src={service.image || '/default-service-image.jpeg'} alt={service.image} onError={(e) => {
                                 e.currentTarget.onerror = null;
-                                e.currentTarget.src = '/default_service.webp';
+                                e.currentTarget.src = '/default-service-image.jpeg';
                             }} />
 
                         </span>
@@ -160,7 +161,7 @@ function ServiceDetails() {
 
 
             {/* Mobile Booking Bar */}
-            <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 p-4">
+            <div className="sm:hidden fixed bottom-0 left-0 right-0 z-60 bg-white border-t border-gray-200 p-4">
 
                 <div className="flex items-center justify-between gap-4">
 
@@ -175,7 +176,7 @@ function ServiceDetails() {
                     </div>
 
                     <Link
-                        to="/login"
+                        to="book"
                         className="flex-1 text-center bg-black text-white py-3 rounded-xl text-sm font-semibold"
                     >
                         Book Service

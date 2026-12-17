@@ -1,24 +1,26 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '../services/api';
 
-export const useProfile = () => {
+export const useProfile = (role) => {
     const queryClient = useQueryClient();
-  
+
     const getAllUsers = useQuery({
-        queryKey: ['allUsers'],
+        queryKey: ['profiles', 'allUsers'],
         queryFn: async () => {
             const res = await api.get('/users');
             return res.data;
-        }
+        },
+        enabled: role === 'admin',
     });
 
-    
+
     const getAllPartners = useQuery({
-        queryKey: ['allPartners'],
+        queryKey: ['profiles', 'allPartners'],
         queryFn: async () => {
             const res = await api.get('/partners');
             return res.data;
-        }
+        },
+        enabled: role === 'admin',
     });
 
     const updateUserProfile = useMutation({
@@ -27,7 +29,7 @@ export const useProfile = () => {
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['userProfiles'] });
+            queryClient.invalidateQueries({ queryKey: ['profiles'] });
         }
     });
 
@@ -37,7 +39,7 @@ export const useProfile = () => {
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['userProfiles'] });
+            queryClient.invalidateQueries({ queryKey: ['profiles'] });
         }
     });
 
@@ -47,20 +49,19 @@ export const useProfile = () => {
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['partnerProfiles'] });
+            queryClient.invalidateQueries({ queryKey: ['profiles'] });
         }
     });
 
     const deletePartnerProfile = useMutation({
-    mutationFn: async (id) => {
-        const res = await api.delete(`/partners/${id}`);
-        return res.data;
-    },
-    onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ['partnerProfiles'] });
-        queryClient.invalidateQueries({ queryKey: ['userProfiles'] });
-    }
-});
+        mutationFn: async (id) => {
+            const res = await api.delete(`/partners/${id}`);
+            return res.data;
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['profiles'] });
+        }
+    });
 
     const verifyPartnerProfile = useMutation({
         mutationFn: async (id) => {
@@ -68,7 +69,7 @@ export const useProfile = () => {
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['partnerProfiles'] });
+            queryClient.invalidateQueries({ queryKey: ['profiles'] });
         }
     });
 

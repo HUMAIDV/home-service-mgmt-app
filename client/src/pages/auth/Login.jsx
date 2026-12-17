@@ -59,7 +59,7 @@ function Login() {
                     </h1>
 
                     <p className="text-gray-500 mt-2">
-                        Welcome back! Sign in to continue.{user && user.name}
+                        Welcome back! Sign in to continue.
                     </p>
                 </div>
 
@@ -144,7 +144,7 @@ function Login() {
                             to="/register"
                             className="text-black font-semibold hover:underline"
                         >
-                            Create account
+                            Create One
                         </Link>
                     </p>
 

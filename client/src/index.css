@@ -16,6 +16,19 @@ body {
 button {
   cursor: pointer;
 }
+nav a{
+    color: #2e2e2e;
+}
+a.active{
+    color: #000000;
+    font-weight: bold;
+}
+a.profile-icon.active #inactive{
+    display: none;
+}
+a.profile-icon.active #active{
+    display: inline-block;
+}
 
 @media (max-width:425px){
     .service-card-container{

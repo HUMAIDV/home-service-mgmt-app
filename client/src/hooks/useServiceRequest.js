@@ -12,7 +12,7 @@ export const useServiceRequestById = (id) => {
     });
 };
 
-export const useServiceRequests = () => {
+export const useServiceRequests = (role) => {
     const queryClient = useQueryClient();
 
     const serviceRequestsQuery = useQuery({
@@ -20,31 +20,35 @@ export const useServiceRequests = () => {
         queryFn: async () => {
             const res = await api.get('/service-requests');
             return res.data;
-        }
+        },
+        enabled: role === 'admin',
     });
 
     const serviceRequestsByUserIdQuery = useQuery({
-        queryKey: ['serviceRequestsByUserId'],
+        queryKey: ['serviceRequests', 'serviceRequestsByUserId'],
         queryFn: async () => {
             const res = await api.get('/service-requests/user');
             return res.data;
-        }
+        },
+        enabled: role === 'customer',
     });
 
     const pendingServiceRequestsQueryForPartner = useQuery({
-        queryKey: ['pendingServiceRequestsForPartner'],
+        queryKey: ['serviceRequests', 'pendingServiceRequestsForPartner'],
         queryFn: async () => {
             const res = await api.get('/service-requests/pending-partner');
             return res.data;
-        }
+        },
+        enabled: role === 'partner',
     });
 
     const acceptedServiceRequestsQueryForPartner = useQuery({
-        queryKey: ['acceptedServiceRequestsForPartner'],
+        queryKey: ['serviceRequests', 'acceptedServiceRequestsForPartner'],
         queryFn: async () => {
             const res = await api.get('/service-requests/accepted-partner');
             return res.data;
-        }
+        },
+        enabled: role === 'partner',
     });
 
     const createServiceRequest = useMutation({
@@ -69,7 +73,6 @@ export const useServiceRequests = () => {
 
     const deleteServiceRequest = useMutation({
         mutationFn: async (id) => {
-            console.log("Deleting service request with id:", id);
             const res = await api.delete(`/service-requests/${id}`);
             return res.data;
         },
@@ -90,7 +93,6 @@ export const useServiceRequests = () => {
 
     const updateServiceRequestStatus = useMutation({
         mutationFn: async ({id, status}) => {
-            console.log(`updating status for ${id} to ${status}`)
             const res = await api.patch(`/service-requests/${id}/update-status`, {status});
             return res.data;
         },

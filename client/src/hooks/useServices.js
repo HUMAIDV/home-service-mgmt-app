@@ -12,7 +12,7 @@ export const useServiceById = (id) => {
     });
 };
 
-export const useServices = () => {
+export const useServices = (role) => {
     const queryClient = useQueryClient();
 
     const servicesQuery = useQuery({
@@ -23,13 +23,22 @@ export const useServices = () => {
         }
     });
 
+    const servicesQueryForAdmin = useQuery({
+        queryKey: ['servicesForAdmin'],
+        queryFn: async () => {
+            const res = await api.get('/services/for-admin');
+            return res.data;
+        },
+        enabled: role === 'admin',
+    });
+
     const createService = useMutation({
         mutationFn: async (serviceData) => {
             const res = await api.post('/services', serviceData);
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['services'] });
+            queryClient.invalidateQueries({ queryKey: ['services', 'servicesForAdmin'] });
         }
     });
 
@@ -39,7 +48,7 @@ export const useServices = () => {
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['services'] });
+            queryClient.invalidateQueries({ queryKey: ['services', 'servicesForAdmin'] });
         }
     });
 
@@ -49,7 +58,7 @@ export const useServices = () => {
             return res.data;
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['services'] });
+            queryClient.invalidateQueries({ queryKey: ['services', 'servicesForAdmin'] });
         }
     });
 
@@ -59,6 +68,7 @@ export const useServices = () => {
         isError: servicesQuery.isError,
         error: servicesQuery.error,
 
+        servicesQueryForAdmin,
         createService,
         updateService,
         deleteService

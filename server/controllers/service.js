@@ -15,11 +15,16 @@ export const createService = async (req, res, next) => {
 
 export const getServices = async (req, res, next) => {
     try {
-        let services;
-        services = await Service.find()
-        // if (req.user.role !== 'admin') {
-        //     services = await Service.find({isActive:true})
-        // }
+        const services = await Service.find({isActive:true})
+        res.status(200).json(services)
+    } catch (error) {
+        next(error);
+    }
+}
+
+export const getServicesForAdmin = async (req, res, next) => {
+    try {
+        const services = await Service.find()
         res.status(200).json(services)
     } catch (error) {
         next(error);

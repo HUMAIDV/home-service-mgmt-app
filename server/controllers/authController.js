@@ -32,6 +32,7 @@ export const register = async (req, res, next) => {
                 message: 'Admin registration is not allowed'
             });
         }
+        
         // Check whether user already exists
         const existingUser = await User.findOne({ email });
 

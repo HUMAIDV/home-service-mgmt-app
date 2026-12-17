@@ -2,22 +2,25 @@ import { Link, useNavigate } from "react-router-dom";
 import DeleteButton from "../../components/common/DeleteButton";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
 import { useServiceRequests } from "../../hooks/useServiceRequest";
+import useAuthStore from "../../store/authStore";
+import Loader from "../../components/common/Loader";
 
 
 function AllBookings() {
-    const { serviceRequests, isLoading, isError } = useServiceRequests();
+    const user = useAuthStore((state) => state.user);
 
-    if (isLoading) return <p>Loading...</p>;
-    if (isError || !serviceRequests) return <p>Unable to load service requests.</p>;
+    const { serviceRequests, isLoading, isError } = useServiceRequests(user.role);
+
+    if (isLoading) return (<Loader />);
+    if (isError || !serviceRequests) return <p className="p-10 text-center text-gray-500"> Unable to load service requests.</p>;
 
     return (
-        <div className='max-w-full m-5 sm:m-15 mt-10 overflow-x-scroll'>
+        <div className='max-w-full m-5 sm:m-15 mt-10'>
             {serviceRequests.length > 0 ? (
                 <>
-
                     <h1 className='font-bold my-2'>All Bookings</h1>
 
-                    <div className="overflow-x-auto max-w-fit bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
+                    <div className="overflow-x-auto max-w-4xl bg-white rounded-xl px-3 py-2 shadow-xl mt-2">
                         <table className="table">
                             <thead>
                                 <tr>
@@ -54,9 +57,9 @@ function AllBookings() {
                                         })}</td>
                                         <td>{`${booking?.address?.street}, ${booking?.address?.city} - ${booking?.address?.pincode}`}</td>
                                         <td>{`${booking?.customerId?.name} - ${booking?.customerId?.contact}`}</td>
-                                        {booking.status === 'pending' ? (
+                                        {(booking.status === 'pending' || booking.status === 'cancelled') ? (
                                             <td>NA</td>
-                                        ):(
+                                        ) : (
                                             <td>{`${booking?.partnerId?.userId?.name} - ${booking?.partnerId?.userId?.contact}`}</td>
 
                                         )}
