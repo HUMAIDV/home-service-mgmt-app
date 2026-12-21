@@ -29,7 +29,7 @@ vi.mock('react-router-dom', async (importOriginal) => {
     };
 });
 
-vi.mock('../pages/partner/PartnerProfessionalInfo', () => ({
+vi.mock('../pages/Partner/PartnerProfessionalInfo', () => ({
     default: () => <div>Partner Professional Information Mock</div>
 }));
 
