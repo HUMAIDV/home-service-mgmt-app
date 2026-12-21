@@ -8,7 +8,9 @@ Built using the **MERN Stack** and deployed on **AWS EC2** using Docker, Docker 
 
 ## 🌐 Live Application
 
-**Live Demo:** http://32.192.241.154
+**Live Application URL:** http://32.192.241.154
+
+Explore the deployed application
 
 ---
 
