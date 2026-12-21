@@ -89,7 +89,7 @@ describe('ServiceDetails Component', () => {
 
         renderComponent();
 
-        expect(screen.getByText('Loading services...')).toBeInTheDocument();
+        expect(screen.getByTestId('loader')).toBeInTheDocument();
     });
 
     it('should display not found state when service does not exist', () => {
@@ -141,8 +141,8 @@ describe('ServiceDetails Component', () => {
     it('should display the service image', () => {
         renderComponent();
 
-        expect(screen.getByRole('img', { name: 'Home Cleaning' }))
-            .toHaveAttribute('src', '/cleaning.jpg');
+        expect(screen.getByRole('img'))
+            .toHaveAttribute('src', '/cleaning.jpg' || '/default-service-image.jpeg');
     });
 
     it('should display breadcrumb navigation', () => {
@@ -195,7 +195,7 @@ describe('ServiceDetails Component', () => {
 
         expect(
             screen.getByRole('link', { name: 'Book Service' })
-        ).toHaveAttribute('href', '/login');
+        ).toHaveAttribute('href', '/services/service1/book');
     });
 
     it('should provide a link to go back to all services', () => {

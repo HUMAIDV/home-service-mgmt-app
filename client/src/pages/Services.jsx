@@ -130,7 +130,7 @@ function Services() {
                 {/* Results header */}
                 <section className="mt-8 flex items-center justify-between gap-3">
                     <div>
-                        <h2 className="font-bold text-lg">
+                        <h2 className="font-bold text-sm sm:text-lg">
                             Available Services
                         </h2>
 

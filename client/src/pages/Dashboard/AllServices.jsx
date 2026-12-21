@@ -6,8 +6,8 @@ import useAuthStore from "../../store/authStore";
 import Loader from "../../components/common/Loader";
 
 function AllServices() {
-    const user = useAuthStore((state)=>state.user)
-    const { servicesQueryForAdmin } = useServices(user.role);
+    const user = useAuthStore((state) => state.user)
+    const { servicesQueryForAdmin, deleteService } = useServices(user?.role);
 
     const services = servicesQueryForAdmin.data;
 

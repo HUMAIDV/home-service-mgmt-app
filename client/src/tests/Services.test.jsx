@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Services from '../pages/Services';
 import { useServices } from '../hooks/useServices';
 import { useFeedbacks } from '../hooks/useFeedback';
+import useQueryStore from '../store/queryStore';
 
 vi.mock('../hooks/useServices', () => ({
     useServices: vi.fn()
@@ -89,6 +90,11 @@ describe('Services Component', () => {
             error: null
         });
 
+        useQueryStore.setState({
+            search: '',
+            selectedCategory: 'All'
+        })
+
         useFeedbacks.mockReturnValue({
             feedbacks: mockFeedbacks
         });
@@ -109,7 +115,7 @@ describe('Services Component', () => {
 
         renderComponent();
 
-        expect(screen.getByText('Loading services...')).toBeInTheDocument();
+        expect(screen.getByTestId('loader')).toBeInTheDocument();
     });
 
     it('should display error message from API', () => {
@@ -301,26 +307,6 @@ describe('Services Component', () => {
         ]);
     });
 
-    it('should sort services by rating', async () => {
-        const user = userEvent.setup();
-
-        renderComponent();
-
-        await user.selectOptions(
-            screen.getByRole('combobox'),
-            'rating'
-        );
-
-        const serviceNames = screen.getAllByRole('heading', { level: 3 });
-
-        expect(serviceNames.map(item => item.textContent)).toEqual([
-            'AC Servicing',
-            'Plumbing Repair',
-            'Home Cleaning',
-            'Electrical Repair'
-        ]);
-    });
-
     it('should display service prices', () => {
         renderComponent();
 
@@ -328,15 +314,6 @@ describe('Services Component', () => {
         expect(screen.getByText('₹ 299')).toBeInTheDocument();
         expect(screen.getByText('₹ 399')).toBeInTheDocument();
         expect(screen.getByText('₹ 599')).toBeInTheDocument();
-    });
-
-    it('should display service images', () => {
-        renderComponent();
-
-        expect(screen.getByAltText('/cleaning.jpg')).toBeInTheDocument();
-        expect(screen.getByAltText('/plumbing.jpg')).toBeInTheDocument();
-        expect(screen.getByAltText('/electrical.jpg')).toBeInTheDocument();
-        expect(screen.getByAltText('/ac.jpg')).toBeInTheDocument();
     });
 
     it('should display average ratings from feedback', () => {

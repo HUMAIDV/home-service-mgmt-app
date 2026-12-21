@@ -215,7 +215,7 @@ describe('Login Component', () => {
     it('should provide a link to the registration page', () => {
         renderLogin();
 
-        expect(screen.getByRole('link', { name: 'Create account' }))
+        expect(screen.getByRole('link', { name: 'Create One' }))
             .toHaveAttribute('href', '/register');
     });
 

@@ -48,7 +48,7 @@ describe('Register Component', () => {
     const renderRegister = () => {
         return render(
             <MemoryRouter>
-                    <Register />
+                <Register />
             </MemoryRouter>
         );
     };
@@ -123,7 +123,7 @@ describe('Register Component', () => {
 
         renderRegister();
 
-        expect(screen.getByText('Loading skills...'))
+        expect(screen.getByTestId('loader'))
             .toBeInTheDocument();
     });
 
@@ -136,7 +136,7 @@ describe('Register Component', () => {
 
         renderRegister();
 
-        expect(screen.getByText('Unable to load skills.'))
+        expect(screen.getByText('Unable to load.'))
             .toBeInTheDocument();
     });
 
@@ -253,15 +253,17 @@ describe('Register Component', () => {
 
         await waitFor(() => {
             expect(mockRegister).toHaveBeenCalled();
+            
+            expect(mockRegister).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    name: 'Test Customer',
+                    email: 'customer@example.com',
+                    role: 'customer'
+                })
+            );
+            
+            expect(mockNavigate).toHaveBeenCalledWith('/login');
         });
-
-        const payload = mockRegister.mock.calls[0][0];
-
-        expect(payload.name).toBe('Test Customer');
-        expect(payload.email).toBe('customer@example.com');
-        expect(payload.role).toBe('customer');
-
-        expect(mockNavigate).toHaveBeenCalledWith('/login');
     });
 
     it('should display an error when registration fails', async () => {

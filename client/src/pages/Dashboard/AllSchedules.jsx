@@ -78,7 +78,7 @@ function AllSchedules() {
                                                 )}
                                             </span>
                                         </td>
-                                        <td>{schedule?.createdAt}</td>
+                                        <td>{new Date(schedule?.createdAt).toLocaleDateString()}</td>
                                         <td>{schedule?.customerId?.name} - {schedule?.customerId?.contact}</td>
                                         
                                     </tr>

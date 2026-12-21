@@ -65,28 +65,19 @@ describe('LogoutButton Component', () => {
             expect(screen.getByTestId('location')).toHaveTextContent('/login');
         });
     });
-    
-    // it('should wait for logout to finish before navigating', async () => {
-    //     let resolveLogout;
 
-    //     mockLogout.mockImplementation(() => new Promise((resolve) => {
-    //         resolveLogout = resolve;
-    //     }));
+    it('should not navigate to login if logout fails', async () => {
+        mockLogout.mockRejectedValue(new Error('Some error'));
 
-    //     renderComponent();
+        renderComponent();
 
-    //     fireEvent.click(screen.getByRole('button'));
+        fireEvent.click(screen.getByRole('button'));
 
-    //     await waitFor(() => {
-    //         expect(mockLogout).toHaveBeenCalledTimes(1);
-    //     });
+        await waitFor(() => {
+            expect(mockLogout).toHaveBeenCalledTimes(1);
+        });
 
-    //     expect(screen.getByTestId('location')).toHaveTextContent('/dashboar');
+        expect(screen.getByTestId('location')).toHaveTextContent('/dashboard');
+    });
 
-    //     resolveLogout();
-
-    //     await waitFor(() => {
-    //         expect(screen.getByTestId('location')).toHaveTextContent('/login');
-    //     });
-    // });
 });

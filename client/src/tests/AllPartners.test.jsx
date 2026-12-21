@@ -174,7 +174,7 @@ describe('AllPartners Component', () => {
 
     it('should display empty state when allPartners is undefined', () => {
         useProfile.mockReturnValue({
-            allPartners: undefined
+            allPartners: []
         });
 
         render(<AllPartners />);

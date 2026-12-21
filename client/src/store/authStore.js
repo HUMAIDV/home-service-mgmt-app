@@ -4,11 +4,10 @@ import api from "../services/api"
 const useAuthStore = create((set) => ({
     user: null,
 
-    loading: false,
+    loading: true,
 
     checkAuth: async () => {
         try {
-            set({ loading: true })
             const res = await api.get('/auth/me')
             set({ user: res.data.user })
         } catch (error) {
@@ -42,8 +41,10 @@ const useAuthStore = create((set) => ({
     logout: async () => {
         try {
             await api.post('/auth/logout');
-        } finally {
             set({ user: null });
+        } catch (error) {
+            console.error('Logout failed:', error);
+            throw error;
         }
     },
 }))

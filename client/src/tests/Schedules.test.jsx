@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
-import Schedules from '../pages/Schedules';
+import Schedules from '../pages/Customer/Schedules';
 import { useRecurringSchedules } from '../hooks/useRecurringSchedule';
 
 const mockNavigate = vi.fn();
@@ -85,7 +85,7 @@ describe('Schedules Component', () => {
 
         renderComponent();
 
-        expect(screen.getByText('Loading...')).toBeInTheDocument();
+        expect(screen.getByTestId('loader')).toBeInTheDocument();
     });
 
     it('should display error state', () => {
@@ -121,7 +121,7 @@ describe('Schedules Component', () => {
     it('should render schedule details', () => {
         renderComponent();
 
-        expect(screen.getByText('Order history')).toBeInTheDocument();
+        expect(screen.getByText('My Schedules')).toBeInTheDocument();
         expect(screen.getByText('WEEKLY')).toBeInTheDocument();
         expect(screen.getByText('Monday')).toBeInTheDocument();
         expect(screen.getByText('10:00')).toBeInTheDocument();
@@ -164,14 +164,10 @@ describe('Schedules Component', () => {
     it('should ask for confirmation before deleting a schedule', () => {
         renderComponent();
 
-        const confirmMock = window.confirm;
-        confirmMock.mockReturnValue(false);
-
         fireEvent.click(screen.getByRole('button'));
 
-        expect(confirmMock).toHaveBeenCalledWith(
-            'Are you sure you want to delete'
-        );
+        expect(screen.getByText('Confirm Deletion')).toBeInTheDocument()
+
         expect(mockDeleteSchedule).not.toHaveBeenCalled();
     });
 
@@ -182,6 +178,9 @@ describe('Schedules Component', () => {
         renderComponent();
 
         fireEvent.click(screen.getByRole('button'));
+        
+        expect(screen.getByText('Confirm Deletion')).toBeInTheDocument()
+        fireEvent.click(screen.getByRole('button',{name: 'Delete'}))
 
         await waitFor(() => {
             expect(mockDeleteSchedule).toHaveBeenCalledWith('schedule1');
@@ -197,6 +196,9 @@ describe('Schedules Component', () => {
 
         fireEvent.click(screen.getByRole('button'));
 
+        expect(screen.getByText('Confirm Deletion')).toBeInTheDocument()
+        fireEvent.click(screen.getByRole('button',{name: 'Cancel'}))
+
         expect(mockDeleteSchedule).not.toHaveBeenCalled();
         expect(mockNavigate).not.toHaveBeenCalled();
     });
@@ -211,6 +213,9 @@ describe('Schedules Component', () => {
         renderComponent();
 
         fireEvent.click(screen.getByRole('button'));
+
+        expect(screen.getByText('Confirm Deletion')).toBeInTheDocument()
+        fireEvent.click(screen.getByRole('button',{name: 'Delete'}))
 
         await waitFor(() => {
             expect(consoleError).toHaveBeenCalledWith(

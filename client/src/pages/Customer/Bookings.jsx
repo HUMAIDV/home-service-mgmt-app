@@ -1,11 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
-import DeleteButton from "../components/common/DeleteButton";
-import { useServiceRequests } from "../hooks/useServiceRequest";
+import DeleteButton from "../../components/common/DeleteButton";
+import { useServiceRequests } from "../../hooks/useServiceRequest";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
-import { useFeedbacks } from "../hooks/useFeedback";
-import useAuthStore from "../store/authStore";
-import Loader from "../components/common/Loader";
-import ChangeStatusButton from "../components/common/ChangeStatusButton";
+import { useFeedbacks } from "../../hooks/useFeedback";
+import useAuthStore from "../../store/authStore";
+import Loader from "../../components/common/Loader";
+import ChangeStatusButton from "../../components/common/ChangeStatusButton";
 
 
 function Bookings() {
@@ -14,7 +14,7 @@ function Bookings() {
 
     const navigate = useNavigate();
 
-    const { serviceRequestsByUserId, isLoadingByUserId, isErrorByUserId, cancelServiceRequest } = useServiceRequests(user.role);
+    const { serviceRequestsByUserId, isLoadingByUserId, isErrorByUserId, cancelServiceRequest } = useServiceRequests(user?.role);
 
     const { feedbacks, isLoading, isError, error, deleteFeedback } = useFeedbacks()
 
@@ -98,7 +98,7 @@ function Bookings() {
                                                 </td>
                                             ) : (<td>NA</td>)}
 
-                                            <td>
+                                            <td className="min-w-60">
                                                 <span className="flex items-center gap-2">
                                                     {!["in-progress", "completed", "cancelled"].includes(
                                                         booking.status

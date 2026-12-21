@@ -52,7 +52,7 @@ function BottomNavbar() {
                         <span className="text-[10px] font-semibold">Home</span>
                     </NavLink>
 
-                    <NavLink to="/bookings" className="flex flex-col items-center justify-center gap-1 text-gray-400">
+                    <NavLink to="/bookings" end className="flex flex-col items-center justify-center gap-1 text-gray-400">
                         <span className="text-xl"><MdLibraryBooks /></span>
                         <span className="text-[10px]">My Bookings</span>
                     </NavLink>

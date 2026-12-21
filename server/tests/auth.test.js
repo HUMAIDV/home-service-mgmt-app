@@ -1,5 +1,4 @@
 import request from 'supertest';
-
 import app from '../app.js';
 import { User } from '../models/User.js';
 import { Partner } from '../models/Partner.js';
@@ -159,47 +158,95 @@ describe('POST /api/auth/register', () => {
 
     });
 
-    describe('POST /api/auth/login', () => {
+    it('should reject registration with missing required fields', async () => {
 
-        it('should login successfully with valid credentials', async () => {
+        const response = await request(app)
+            .post('/api/auth/register')
+            .send({
+                name: 'Test User',
+                email: 'missing@test.com'
+            });
 
-            const password = 'Password@123';
+        expect(response.status).toBe(400);
 
-            // Create a user first
-            const user = await User.create({
-                name: 'Login Test',
-                email: 'login@test.com',
+    });
+
+    it('should reject registration with invalid email', async () => {
+
+        const response = await request(app)
+            .post('/api/auth/register')
+            .send({
+                name: 'Test User',
+                email: 'invalid-email',
                 contact: '9876543210',
-                password: await bcrypt.hash(password, 12),
+                password: 'Password@123',
                 role: 'customer',
                 addresses: []
             });
 
-            const response = await request(app)
-                .post('/api/auth/login')
-                .send({
-                    email: user.email,
-                    password
-                });
+        expect(response.status).toBe(400);
 
-            // Check response
-            expect(response.status).toBe(200);
+    });
 
-            expect(response.body.message).toBe('Login successful');
+    it('should reject registration with an invalid role', async () => {
 
-            expect(response.body.user.email).toBe(user.email);
+        const response = await request(app)
+            .post('/api/auth/register')
+            .send({
+                name: 'Test User',
+                email: 'invalidrole@test.com',
+                contact: '9876543210',
+                password: 'Password@123',
+                role: 'superadmin',
+                addresses: []
+            });
 
-            // Password should not be exposed
-            expect(response.body.user.password).toBeUndefined();
+        expect(response.status).toBe(400);
 
-            // Check JWT cookie
-            expect(response.headers['set-cookie']).toBeDefined();
+    });
 
-            expect(response.headers['set-cookie'][0]).toContain('token=');
+});
 
-            expect(response.headers['set-cookie'][0]).toContain('HttpOnly');
 
+describe('POST /api/auth/login', () => {
+
+    it('should login successfully with valid credentials', async () => {
+
+        const password = 'Password@123';
+
+        // Create a user first
+        const user = await User.create({
+            name: 'Login Test',
+            email: 'login@test.com',
+            contact: '9876543210',
+            password: await bcrypt.hash(password, 12),
+            role: 'customer',
+            addresses: []
         });
+
+        const response = await request(app)
+            .post('/api/auth/login')
+            .send({
+                email: user.email,
+                password
+            });
+
+        // Check response
+        expect(response.status).toBe(200);
+
+        expect(response.body.message).toBe('Login successful');
+
+        expect(response.body.user.email).toBe(user.email);
+
+        // Password should not be exposed
+        expect(response.body.user.password).toBeUndefined();
+
+        // Check JWT cookie
+        expect(response.headers['set-cookie']).toBeDefined();
+
+        expect(response.headers['set-cookie'][0]).toContain('token=');
+
+        expect(response.headers['set-cookie'][0]).toContain('HttpOnly');
 
     });
 
@@ -250,45 +297,46 @@ describe('POST /api/auth/register', () => {
 
     });
 
-    describe('GET /api/auth/me', () => {
+});
 
-        it('should return the authenticated user', async () => {
+describe('GET /api/auth/me', () => {
 
-            const password = 'Password@123';
+    it('should return the authenticated user', async () => {
 
-            await User.create({
-                name: 'Profile Test',
-                email: 'profile@test.com',
-                contact: '9876543210',
-                password: await bcrypt.hash(password, 12),
-                role: 'customer',
-                addresses: []
-            });
+        const password = 'Password@123';
 
-            // Login to obtain authentication cookie
-            const loginResponse = await request(app)
-                .post('/api/auth/login')
-                .send({
-                    email: 'profile@test.com',
-                    password
-                });
-
-            const cookie = loginResponse.headers['set-cookie'];
-
-            // Access protected endpoint
-            const response = await request(app)
-                .get('/api/auth/me')
-                .set('Cookie', cookie);
-
-            expect(response.status).toBe(200);
-
-            expect(response.body.user.email).toBe('profile@test.com');
-
-            expect(response.body.user.name).toBe('Profile Test');
-
+        await User.create({
+            name: 'Profile Test',
+            email: 'profile@test.com',
+            contact: '9876543210',
+            password: await bcrypt.hash(password, 12),
+            role: 'customer',
+            addresses: []
         });
 
+        // Login to obtain authentication cookie
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
+                email: 'profile@test.com',
+                password
+            });
+
+        const cookie = loginResponse.headers['set-cookie'];
+
+        // Access protected endpoint
+        const response = await request(app)
+            .get('/api/auth/me')
+            .set('Cookie', cookie);
+
+        expect(response.status).toBe(200);
+
+        expect(response.body.user.email).toBe('profile@test.com');
+
+        expect(response.body.user.name).toBe('Profile Test');
+
     });
+
 
     it('should reject unauthenticated requests', async () => {
 
@@ -333,107 +381,59 @@ describe('POST /api/auth/register', () => {
         );
 
     });
+});
 
-    describe('POST /api/auth/logout', () => {
+describe('POST /api/auth/logout', () => {
 
-        it('should logout an authenticated user successfully', async () => {
+    it('should logout an authenticated user successfully', async () => {
 
-            const password = 'Password@123';
+        const password = 'Password@123';
 
-            await User.create({
-                name: 'Logout Test',
+        await User.create({
+            name: 'Logout Test',
+            email: 'logout@test.com',
+            contact: '9876543210',
+            password: await bcrypt.hash(password, 12),
+            role: 'customer',
+            addresses: []
+        });
+
+        // Login
+        const loginResponse = await request(app)
+            .post('/api/auth/login')
+            .send({
                 email: 'logout@test.com',
-                contact: '9876543210',
-                password: await bcrypt.hash(password, 12),
-                role: 'customer',
-                addresses: []
+                password
             });
 
-            // Login
-            const loginResponse = await request(app)
-                .post('/api/auth/login')
-                .send({
-                    email: 'logout@test.com',
-                    password
-                });
+        const cookie = loginResponse.headers['set-cookie'];
 
-            const cookie = loginResponse.headers['set-cookie'];
+        // Logout
+        const response = await request(app)
+            .post('/api/auth/logout')
+            .set('Cookie', cookie);
 
-            // Logout
-            const response = await request(app)
-                .post('/api/auth/logout')
-                .set('Cookie', cookie);
+        expect(response.status).toBe(200);
 
-            expect(response.status).toBe(200);
+        expect(response.body.message).toBe(
+            'Logged out successfully'
+        );
 
-            expect(response.body.message).toBe(
-                'Logged out successfully'
-            );
+        // Verify cookie is cleared
+        expect(response.headers['set-cookie']).toBeDefined();
 
-            // Verify cookie is cleared
-            expect(response.headers['set-cookie']).toBeDefined();
-
-            expect(response.headers['set-cookie'][0]).toContain(
-                'token=;'
-            );
-
-        });
-
-        it('should reject logout without authentication', async () => {
-
-            const response = await request(app)
-                .post('/api/auth/logout');
-
-            expect(response.status).toBe(401);
-
-        });
+        expect(response.headers['set-cookie'][0]).toContain(
+            'token=;'
+        );
 
     });
 
-    it('should reject registration with missing required fields', async () => {
+    it('should reject logout without authentication', async () => {
 
         const response = await request(app)
-            .post('/api/auth/register')
-            .send({
-                name: 'Test User',
-                email: 'missing@test.com'
-            });
+            .post('/api/auth/logout');
 
-        expect(response.status).toBe(400);
-
-    });
-
-    it('should reject registration with invalid email', async () => {
-
-        const response = await request(app)
-            .post('/api/auth/register')
-            .send({
-                name: 'Test User',
-                email: 'invalid-email',
-                contact: '9876543210',
-                password: 'Password@123',
-                role: 'customer',
-                addresses: []
-            });
-
-        expect(response.status).toBe(400);
-
-    });
-
-    it('should reject registration with an invalid role', async () => {
-
-        const response = await request(app)
-            .post('/api/auth/register')
-            .send({
-                name: 'Test User',
-                email: 'invalidrole@test.com',
-                contact: '9876543210',
-                password: 'Password@123',
-                role: 'superadmin',
-                addresses: []
-            });
-
-        expect(response.status).toBe(400);
+        expect(response.status).toBe(401);
 
     });
 

@@ -9,7 +9,7 @@ import ChangeStatusButton from "../../components/common/ChangeStatusButton";
 function AllPartners() {
     const user = useAuthStore((state) => state.user)
 
-    const { allPartners, verifyPartnerProfile } = useProfile(user.role)
+    const { allPartners, verifyPartnerProfile } = useProfile(user?.role)
 
     const handleVerify = async (id) => {
         try {
@@ -86,7 +86,7 @@ function AllPartners() {
                                                 {partner.verificationStatus === 'verified' && (
                                                     <FaRegCheckCircle />
                                                 )}
-                                                {partner?.verificationStatus.toUpperCase()}
+                                                {partner?.verificationStatus?.toUpperCase()}
                                             </span>
                                         </td>
                                         {partner?.verificationStatus === 'pending' && (

@@ -1,8 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useRecurringSchedules } from "../hooks/useRecurringSchedule";
+import { useRecurringSchedules } from "../../hooks/useRecurringSchedule";
 import { FaRegCheckCircle, FaRegEdit, FaRegTrashAlt } from "react-icons/fa"
-import DeleteButton from "../components/common/DeleteButton";
-import Loader from "../components/common/Loader";
+import DeleteButton from "../../components/common/DeleteButton";
+import Loader from "../../components/common/Loader";
 
 
 function Schedules() {

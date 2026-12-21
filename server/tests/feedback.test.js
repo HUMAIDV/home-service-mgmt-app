@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import app from '../app.js';
 import { User } from '../models/User.js';
 import { Feedback } from '../models/Feedback.js';
+import { ServiceRequest } from '../models/ServiceRequest.js';
 
 
 describe('Feedback API', () => {
@@ -34,6 +35,22 @@ describe('Feedback API', () => {
         );
 
         return `token=${token}`;
+    };
+
+    const createServiceRequest = async (customerId) => {
+        return await ServiceRequest.create({
+            customerId,
+            serviceId: new mongoose.Types.ObjectId(),
+            price: 999,
+            scheduledAt: new Date('2027-01-15T10:00:00'),
+            address: {
+                street: '123',
+                city: 'Surat',
+                state: 'Gujarat',
+                pincode: '395001'
+            },
+            status: 'completed'
+        });
     };
 
     const createFeedback = async (customerId, overrides = {}) => {
@@ -86,21 +103,20 @@ describe('Feedback API', () => {
 
         it('should allow customer to create feedback', async () => {
             const customer = await createUser();
-
-            const requestId = new mongoose.Types.ObjectId();
+            const serviceRequest = await createServiceRequest(customer._id);
 
             const response = await request(app)
                 .post('/api/feedbacks')
                 .set('Cookie', getCookie(customer))
                 .send({
-                    requestId: requestId.toString(),
+                    requestId: serviceRequest._id.toString(),
                     rating: 5,
-                    comment: 'Excellent service'
+                    comment: 'Excellent service',
                 });
 
             expect(response.status).toBe(201);
             expect(response.body.customerId).toBe(customer._id.toString());
-            expect(response.body.requestId).toBe(requestId.toString());
+            expect(response.body.requestId).toBe(serviceRequest._id.toString());
             expect(response.body.rating).toBe(5);
             expect(response.body.comment).toBe('Excellent service');
         });
@@ -200,21 +216,23 @@ describe('Feedback API', () => {
 
         it('should reject duplicate feedback for the same request', async () => {
             const customer = await createUser();
-
-            const requestId = new mongoose.Types.ObjectId();
-
+            
+            const serviceRequest = await createServiceRequest(customer._id);
+            const requestId = serviceRequest._id.toString()
             await createFeedback(customer._id, { requestId });
 
             const response = await request(app)
                 .post('/api/feedbacks')
                 .set('Cookie', getCookie(customer))
                 .send({
-                    requestId: requestId.toString(),
+                    requestId,
                     rating: 4,
                     comment: 'Another review'
                 });
 
-            expect(response.status).toBe(500);
+            console.log("Res", response.body)
+
+            expect(response.status).toBe(409);
         });
 
     });

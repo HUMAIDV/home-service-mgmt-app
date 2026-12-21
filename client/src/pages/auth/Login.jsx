@@ -3,11 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import useAuthStore from '../../store/authStore';
 import { useForm } from '@tanstack/react-form';
 import { loginSchema } from '../../schemas/authSchema';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 function Login() {
 
     const navigate = useNavigate();
     const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
 
     const login = useAuthStore((state) => state.login);
     const user = useAuthStore((state) => state.user);
@@ -35,7 +37,7 @@ function Login() {
                         navigate('/pending-requests');
                     } else if (res.role === 'customer') {
                         navigate('/services');
-                    } else{
+                    } else {
                         navigate('/');
                     }
                 }
@@ -103,16 +105,17 @@ function Login() {
                                         <label className="block text-sm font-medium mb-2">
                                             Password
                                         </label>
-
-                                        <input
-                                            type="password"
-                                            value={field.state.value}
-                                            onChange={(e) => field.handleChange(e.target.value)}
-                                            placeholder="Enter your password"
-                                            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition"
-                                        />
+                                        <div className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition flex justify-between">
+                                            <input
+                                                type={showPassword ? 'text' : 'password'}
+                                                value={field.state.value}
+                                                onChange={(e) => field.handleChange(e.target.value)}
+                                                placeholder="Enter your password"
+                                                className='outline-none'
+                                            />
+                                            <button type='button' onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? <FaEyeSlash /> : <FaEye />}</button>
+                                        </div>
                                         {errors.length > 0 && <span className='text-red-500 text-sm'>{errors[0]?.message}</span>}
-
                                     </div>
                                 )
                             }}

@@ -9,9 +9,9 @@ function AllCustomers() {
 
     const user = useAuthStore((state) => state.user)
 
-    const { allUsers } = useProfile(user.role)
+    const { allUsers } = useProfile(user?.role)
 
-    if (!user) return <p className="p-10 text-center text-gray-500"> Unable to load users.</p>;
+    if (!allUsers) return <p className="p-10 text-center text-gray-500">Unable to load users.</p>;
 
     return (
         <div className='max-w-full m-5 sm:m-15 mt-10'>

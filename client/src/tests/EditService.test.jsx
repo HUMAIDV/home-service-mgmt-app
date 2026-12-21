@@ -65,7 +65,7 @@ describe('EditService Component', () => {
             </MemoryRouter>
         );
 
-        expect(screen.getByText('Loading...')).toBeInTheDocument();
+        expect(screen.getByTestId('loader')).toBeInTheDocument();
     });
 
         it('should render the form with existing service details', () => {

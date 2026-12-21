@@ -22,16 +22,16 @@ function EditBooking() {
     const { data: serviceRequest, isLoading, isError } = useServiceRequestById(id);
 
     const toLocalDateTime = (date) => {
-    if (!date) return '';
+        if (!date) return '';
 
-    const d = new Date(date);
+        const d = new Date(date);
 
-    const offset = d.getTimezoneOffset() * 60000;
+        const offset = d.getTimezoneOffset() * 60000;
 
-    return new Date(d.getTime() - offset)
-        .toISOString()
-        .slice(0, 16);
-};
+        return new Date(d.getTime() - offset)
+            .toISOString()
+            .slice(0, 16);
+    };
 
     const { Field, handleSubmit, Subscribe, state } = useForm({
         defaultValues: {
@@ -52,7 +52,6 @@ function EditBooking() {
         onSubmit: async ({ value, formApi }) => {
             try {
                 setError('');
-console.log("Attempting", value)
                 const res = await updateServiceRequest.mutateAsync({ id, serviceRequestData: value });
                 if (res) {
                     formApi.reset();
@@ -109,7 +108,6 @@ console.log("Attempting", value)
                 onSubmit={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    console.log('Form state on submit:', state);
                     handleSubmit();
                 }}
                 className="space-y-6"

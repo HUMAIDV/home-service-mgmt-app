@@ -28,7 +28,7 @@ function Navbar() {
                     )}
                     {(user && user.role === 'customer') && (
                         <>
-                        <NavLink to="/bookings" className="text-black">My Bookings</NavLink>
+                        <NavLink to="/bookings" end className="text-black">My Bookings</NavLink>
                         <NavLink to="/schedules" className="text-black">My Schedules</NavLink>
                         </>
                     )}

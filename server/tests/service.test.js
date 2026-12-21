@@ -76,7 +76,7 @@ describe('GET /api/services', () => {
         const cookie = await loginUser(admin);
 
         const response = await request(app)
-            .get('/api/services')
+            .get('/api/services/for-admin')
             .set('Cookie', cookie);
 
         expect(response.status).toBe(200);

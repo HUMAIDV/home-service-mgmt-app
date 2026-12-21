@@ -50,7 +50,7 @@ function CreateBooking() {
                 });
                 if (res) {
                     formApi.reset();
-                    navigate('/');
+                    navigate('/bookings/success');
                 }
             } catch (error) {
                 console.log(error)
@@ -145,7 +145,6 @@ function CreateBooking() {
                     onSubmit={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        console.log('Form state on submit:', state);
                         handleSubmit();
                     }}
                     className="space-y-6"

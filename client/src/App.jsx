@@ -16,10 +16,10 @@ import EditService from './components/common/EditService';
 import CreateBooking from './components/common/CreateBooking';
 import EditBooking from './components/common/EditBooking';
 import EditSchedule from './components/common/EditSchedule';
-import Bookings from './pages/Bookings';
-import Schedules from './pages/Schedules';
-import AcceptedRequests from './pages/AcceptedRequests';
-import PendingRequests from './pages/PendingRequests';
+import Bookings from './pages/Customer/Bookings';
+import Schedules from './pages/Customer/Schedules';
+import AcceptedRequests from './pages/Partner/AcceptedRequests';
+import PendingRequests from './pages/Partner/PendingRequests';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard/Dashboard';
 import SocketConnection from './components/common/SocketConnection';
@@ -34,6 +34,7 @@ import EditFeedback from './components/common/EditFeedback';
 import AllFeedbacks from './pages/Dashboard/AllFeedbacks';
 import MainLayout from './components/layout/MainLayout';
 import Loader from './components/common/Loader';
+import SuccessPage from './components/common/SuccessPage';
 
 function App() {
   const checkAuth = useAuthStore((state) => state.checkAuth);
@@ -159,6 +160,10 @@ function App() {
             <Route
               path="/bookings/edit-feedback/:id"
               element={<EditFeedback />}
+            />
+            <Route
+              path="/bookings/success"
+              element={<SuccessPage />}
             />
           </Route>
 

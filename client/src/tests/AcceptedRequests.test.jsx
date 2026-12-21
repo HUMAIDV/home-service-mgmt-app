@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import AcceptedRequests from '../pages/AcceptedRequests';
+import AcceptedRequests from '../pages/Partner/AcceptedRequests';
 import { useServiceRequests } from '../hooks/useServiceRequest';
 
 vi.mock('../hooks/useServiceRequest', () => ({
@@ -100,7 +100,7 @@ describe('AcceptedRequests Component', () => {
 
         renderComponent();
 
-        expect(screen.getByText('Loading...')).toBeInTheDocument();
+        expect(screen.getByTestId('loader')).toBeInTheDocument();
     });
 
     it('should display error state', () => {
@@ -136,7 +136,7 @@ describe('AcceptedRequests Component', () => {
     it('should render service request details', () => {
         renderComponent();
 
-        expect(screen.getByText('Service Requests')).toBeInTheDocument();
+        expect(screen.getByText('Accepted Requests')).toBeInTheDocument();
 
         expect(screen.getByText('Cleaning')).toBeInTheDocument();
         expect(screen.getByText('Plumbing')).toBeInTheDocument();
@@ -166,7 +166,7 @@ describe('AcceptedRequests Component', () => {
     it('should show Mark Completed button for in-progress requests', () => {
         renderComponent();
 
-        expect(screen.getByRole('button', { name: 'Mark Completed' })).toBeInTheDocument();
+        fireEvent.click(screen.getAllByRole('button', { name: 'Mark Complete' })[0]);
     });
 
     it('should not show action buttons for completed requests', () => {
@@ -176,26 +176,22 @@ describe('AcceptedRequests Component', () => {
     });
 
     it('should ask for confirmation before changing status', () => {
-        window.confirm.mockReturnValue(false);
-
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Start Job' }));
-
-        expect(window.confirm).toHaveBeenCalledWith(
-            'Do you want to change status to in-progress'
-        );
+        fireEvent.click(screen.getAllByRole('button', { name: 'Start Job' })[0]);
+        expect(screen.getByText('Confirm Updation')).toBeInTheDocument()
 
         expect(mockUpdateStatus).not.toHaveBeenCalled();
     });
 
     it('should update accepted request status to in-progress', async () => {
-        window.confirm.mockReturnValue(true);
         mockUpdateStatus.mockResolvedValue({});
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Start Job' }));
+        fireEvent.click(screen.getAllByRole('button', { name: 'Start Job' })[0]);
+        expect(screen.getByText('Confirm Updation')).toBeInTheDocument()
+        fireEvent.click(screen.getAllByRole('button', { name: 'Start Job' })[1]);
 
         await waitFor(() => {
             expect(mockUpdateStatus).toHaveBeenCalledWith({
@@ -203,17 +199,16 @@ describe('AcceptedRequests Component', () => {
                 status: 'in-progress'
             });
         });
-
-        expect(window.alert).toHaveBeenCalledWith('Successs');
     });
 
     it('should update in-progress request status to completed', async () => {
-        window.confirm.mockReturnValue(true);
         mockUpdateStatus.mockResolvedValue({});
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Mark Completed' }));
+        fireEvent.click(screen.getAllByRole('button', { name: 'Mark Complete' })[0]);
+        expect(screen.getByText('Confirm Updation')).toBeInTheDocument()
+        fireEvent.click(screen.getAllByRole('button', { name: 'Mark Complete' })[1]);
 
         await waitFor(() => {
             expect(mockUpdateStatus).toHaveBeenCalledWith({
@@ -221,31 +216,29 @@ describe('AcceptedRequests Component', () => {
                 status: 'completed'
             });
         });
-
-        expect(window.alert).toHaveBeenCalledWith('Successs');
     });
 
     it('should not update status when confirmation is cancelled', () => {
-        window.confirm.mockReturnValue(false);
-
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Mark Completed' }));
+        fireEvent.click(screen.getAllByRole('button', { name: 'Mark Complete' })[0]);
+        expect(screen.getByText('Confirm Updation')).toBeInTheDocument()
+        fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
         expect(mockUpdateStatus).not.toHaveBeenCalled();
-        expect(window.alert).not.toHaveBeenCalled();
     });
 
     it('should handle status update errors', async () => {
-        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
         const error = new Error('Status update failed');
 
-        window.confirm.mockReturnValue(true);
         mockUpdateStatus.mockRejectedValue(error);
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Start Job' }));
+        fireEvent.click(screen.getAllByRole('button', { name: 'Start Job' })[0]);
+        expect(screen.getByText('Confirm Updation')).toBeInTheDocument()
+        fireEvent.click(screen.getAllByRole('button', { name: 'Start Job' })[1]);
 
         await waitFor(() => {
             expect(consoleError).toHaveBeenCalledWith(
@@ -253,8 +246,6 @@ describe('AcceptedRequests Component', () => {
                 error
             );
         });
-
-        expect(window.alert).not.toHaveBeenCalled();
 
         consoleError.mockRestore();
     });

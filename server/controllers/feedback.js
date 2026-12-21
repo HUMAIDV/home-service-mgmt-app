@@ -5,15 +5,15 @@ export const createFeedback = async (req, res, next) => {
     try {
         const { requestId, rating, comment } = req.body;
 
-        const serviceRequest = await ServiceRequest.find({_id: requestId, customerId: req.user.id})
+        const serviceRequest = await ServiceRequest.findOne({ _id: requestId, customerId: req.user.id })
 
-        if(!serviceRequest){
-            return res.status(404).json({message: 'Service request not found'})
+        if (!serviceRequest) {
+            return res.status(404).json({ message: 'Service request not found' })
         }
-        const existingFeedback = await Feedback.findOne({requestId: serviceRequest._id, customerId: req.user.id})
+        const existingFeedback = await Feedback.findOne({ requestId: serviceRequest._id, customerId: req.user.id })
 
-        if(existingFeedback){
-            return res.status(404).json({message: 'Feedback recorded already'})
+        if (existingFeedback) {
+            return res.status(409).json({ message: 'Feedback recorded already' })
         }
 
         const feedback = await Feedback.create({ customerId: req.user.id, requestId, rating, comment })

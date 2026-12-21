@@ -1,27 +1,3 @@
-# FROM node:22-alpine
-
-# WORKDIR /app
-
-# COPY ./server ./
-
-# RUN npm install
-
-# CMD [ "node", "index.js" ]
-
-# FROM node:22-alpine
-
-# WORKDIR /app
-
-# COPY ./server/package*.json ./
-
-# RUN npm install
-
-# COPY ./server .
-
-# EXPOSE 8000
-
-# CMD [ "node", "index.js" ]
-
 # Stage 1: Build the React/Vite client
 FROM node:22-alpine AS client-builder
 WORKDIR /client

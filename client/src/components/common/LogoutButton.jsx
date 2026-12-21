@@ -7,8 +7,12 @@ function LogoutButton() {
     const navigate = useNavigate();
 
     const handleLogout = async () => {
-        await logout();
-        navigate('/login', { replace: true });
+        try {
+            await logout();
+            navigate('/login', { replace: true });
+        } catch (error) {
+            console.log('Logout failed:', error);            
+        }
     };
 
     return (

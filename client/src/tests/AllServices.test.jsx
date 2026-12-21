@@ -50,7 +50,9 @@ describe('AllServices Component', () => {
         vi.clearAllMocks();
 
         useServices.mockReturnValue({
-            services: mockServices,
+            servicesQueryForAdmin: {
+                data: mockServices
+            },
             isLoading: false,
             isError: false,
             error: null,
@@ -70,21 +72,25 @@ describe('AllServices Component', () => {
 
     it('should display loading state', () => {
         useServices.mockReturnValue({
-            services: [],
-            isLoading: true,
-            isError: false
+            servicesQueryForAdmin: {
+                data: undefined,
+                isLoading: true,
+                isError: false
+            }
         });
 
         renderComponent();
 
-        expect(screen.getByText('Loading...')).toBeInTheDocument();
+        expect(screen.getByTestId('loader')).toBeInTheDocument();
     });
 
     it('should display error state', () => {
         useServices.mockReturnValue({
-            services: null,
-            isLoading: false,
-            isError: true
+            servicesQueryForAdmin: {
+                data: undefined,
+                isLoading: false,
+                isError: true
+            }
         });
 
         renderComponent();
@@ -94,9 +100,12 @@ describe('AllServices Component', () => {
 
     it('should display error state when services are undefined', () => {
         useServices.mockReturnValue({
-            services: undefined,
-            isLoading: false,
-            isError: false
+           servicesQueryForAdmin: {
+                data: undefined,
+                isLoading: false,
+                isError: false,
+                error: null
+            }
         });
 
         renderComponent();
@@ -106,9 +115,12 @@ describe('AllServices Component', () => {
 
     it('should display empty state when there are no services', () => {
         useServices.mockReturnValue({
-            services: [],
-            isLoading: false,
-            isError: false
+            servicesQueryForAdmin: {
+                data: [],
+                isLoading: false,
+                isError: false,
+                error: null
+            }
         });
 
         renderComponent();
@@ -190,7 +202,7 @@ describe('AllServices Component', () => {
 
         renderComponent();
 
-        fireEvent.click(screen.getAllByRole('button', {name: 'Delete'})[0]);
+        fireEvent.click(screen.getAllByRole('button', { name: 'Delete' })[0]);
 
         await waitFor(() => {
             expect(mockMutateAsync).toHaveBeenCalledWith('service1');
@@ -201,11 +213,11 @@ describe('AllServices Component', () => {
     it('should not navigate when deletion fails', async () => {
         mockMutateAsync.mockRejectedValueOnce(new Error('Delete failed'));
 
-        const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { });
 
         renderComponent();
 
-        fireEvent.click(screen.getAllByRole('button', {name: 'Delete'})[0]);
+        fireEvent.click(screen.getAllByRole('button', { name: 'Delete' })[0]);
 
         await waitFor(() => {
             expect(mockMutateAsync).toHaveBeenCalledWith('service1');

@@ -95,8 +95,9 @@ describe('GET /api/users', () => {
 });
 
 describe('PATCH /api/users/:id', () => {
+
     it('should allow a user to update their own profile', async () => {
-const hashedPassword = await bcrypt.hash('Password@123', 10);
+        const hashedPassword = await bcrypt.hash('Password@123', 10);
 
         const user = await User.create({
             name: 'Test User',
@@ -133,7 +134,7 @@ const hashedPassword = await bcrypt.hash('Password@123', 10);
     });
 
     it('should restrict a user to update other user profiles', async () => {
-        
+
         const hashedPassword = await bcrypt.hash('Password@123', 10);
 
         const user1 = await User.create({
@@ -176,12 +177,13 @@ const hashedPassword = await bcrypt.hash('Password@123', 10);
 
         const updatedUser = await User.findById(user2._id);
         expect(updatedUser.name).toBe('Test User2');
-        
+
     });
 
 });
 
 describe('DELETE /api/users/:id', () => {
+    
     it('should allow a user to deactivate their own account', async () => {
         const hashedPassword = await bcrypt.hash('Password@123', 10);
 
@@ -215,7 +217,7 @@ describe('DELETE /api/users/:id', () => {
     });
 
     it('should restrict a user to update other user profiles', async () => {
-         const hashedPassword = await bcrypt.hash('Password@123', 10);
+        const hashedPassword = await bcrypt.hash('Password@123', 10);
 
         const user1 = await User.create({
             name: 'Test User1',

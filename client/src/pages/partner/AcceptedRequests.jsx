@@ -1,16 +1,16 @@
 import { Link, useNavigate } from "react-router-dom";
-import DeleteButton from "../components/common/DeleteButton";
-import { useServiceRequests } from "../hooks/useServiceRequest";
+import DeleteButton from "../../components/common/DeleteButton";
+import { useServiceRequests } from "../../hooks/useServiceRequest";
 import { FaRegCheckCircle, FaRegEdit } from "react-icons/fa"
-import useAuthStore from "../store/authStore";
-import Loader from "../components/common/Loader";
-import ChangeStatusButton from "../components/common/ChangeStatusButton";
+import useAuthStore from "../../store/authStore";
+import Loader from "../../components/common/Loader";
+import ChangeStatusButton from "../../components/common/ChangeStatusButton";
 
 
 function AcceptedRequests() {
     const user = useAuthStore((state) => state.user);
 
-    const { acceptedServiceRequestsForPartner, isLoadingForAcceptedPartner, isErrorForAcceptedPartner, updateServiceRequestStatus } = useServiceRequests(user.role);
+    const { acceptedServiceRequestsForPartner, isLoadingForAcceptedPartner, isErrorForAcceptedPartner, updateServiceRequestStatus } = useServiceRequests(user?.role);
 
     const handleStatus = async (serviceRequestId, status) => {
         try {

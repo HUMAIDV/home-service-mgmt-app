@@ -6,10 +6,11 @@ function ChangeStatusButton({ label, onChange, id, newStatus }) {
     const [message, setMessage] = useState("");
     const [showConfirm, setShowConfirm] = useState(false)
 
-    const handleChange = () => {
+    const handleChange = async () => {
         setLoading(true);   
         try {
-            onChange(id,newStatus)
+            await onChange(id,newStatus)
+            setShowConfirm(false)
         } catch (error) {
             setMessage('Something went wrong. Please try again')
         } finally {

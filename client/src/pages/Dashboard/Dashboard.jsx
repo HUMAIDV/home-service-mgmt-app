@@ -12,10 +12,10 @@ import StatsCard from "./StatsCard";
 function Dashboard() {
     const user = useAuthStore((state) => state.user);
 
-    const { servicesQueryForAdmin } = useServices(user.role);
-    const { serviceRequests } = useServiceRequests(user.role);
+    const { servicesQueryForAdmin } = useServices(user?.role);
+    const { serviceRequests } = useServiceRequests(user?.role);
     const { recurringSchedules } = useRecurringSchedules();
-    const { allUsers, allPartners } = useProfile(user.role);
+    const { allUsers, allPartners } = useProfile(user?.role);
     const { feedbacks } = useFeedbacks();
 
     const services = servicesQueryForAdmin.data;

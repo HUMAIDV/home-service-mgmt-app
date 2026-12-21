@@ -9,7 +9,7 @@ import Loader from "../../components/common/Loader";
 function AllBookings() {
     const user = useAuthStore((state) => state.user);
 
-    const { serviceRequests, isLoading, isError } = useServiceRequests(user.role);
+    const { serviceRequests, isLoading, isError } = useServiceRequests(user?.role);
 
     if (isLoading) return (<Loader />);
     if (isError || !serviceRequests) return <p className="p-10 text-center text-gray-500"> Unable to load service requests.</p>;

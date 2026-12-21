@@ -4,6 +4,8 @@ import useAuthStore from '../../store/authStore';
 import { useForm } from '@tanstack/react-form';
 import { registerSchema } from '../../schemas/authSchema';
 import { useServices } from '../../hooks/useServices';
+import Loader from '../../components/common/Loader';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const availableDays = [
     'Monday',
@@ -18,6 +20,9 @@ const availableDays = [
 function Register() {
 
     const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     const navigate = useNavigate();
 
     const register = useAuthStore((state) => state.register);
@@ -58,7 +63,7 @@ function Register() {
                 const { confirmPassword, ...payload } = value;
 
                 let res;
-                
+
                 if (payload.role === 'partner') {
                     res = await register(payload);
                 }
@@ -87,7 +92,7 @@ function Register() {
 
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-white px-4">
+        <div className="min-h-screen flex items-center justify-center bg-white px-4 py-10">
 
             <div className="w-full max-w-md">
 
@@ -200,14 +205,13 @@ function Register() {
                                         <label className="block text-sm font-medium mb-2">
                                             Contact
                                         </label>
-
                                         <input
                                             value={field.state.value}
                                             onChange={(e) => field.handleChange(e.target.value)}
                                             placeholder="Enter your contact number"
                                             className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition"
                                         />
-                                        {errors.length > 0 && <span className='text-red-500 text-sm'>{errors[0]?.message}</span>}
+                                        {errors.length > 0 && <span className='text-red-500 text-xs'>{errors[0]?.message}</span>}
                                     </div>
                                 )
                             }}
@@ -220,13 +224,16 @@ function Register() {
                                             Password
                                         </label>
 
-                                        <input
-                                            type="password"
-                                            value={field.state.value}
-                                            onChange={(e) => field.handleChange(e.target.value)}
-                                            placeholder="Enter your password"
-                                            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition"
-                                        />
+                                        <div className='w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition flex justify-between'>
+                                            <input
+                                                type={showPassword ? 'text' : 'password'}
+                                                value={field.state.value}
+                                                onChange={(e) => field.handleChange(e.target.value)}
+                                                className='outline-none'
+                                                placeholder="Enter your password"
+                                            />
+                                            <button type='button' onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? <FaEyeSlash /> : <FaEye />}</button>
+                                        </div>
                                         {field.state.meta.errors.map((error, index) => (
                                             <p key={index} className="text-red-500 text-xs mt-1">
                                                 {error?.message || error}
@@ -244,14 +251,15 @@ function Register() {
                                         <label className="block text-sm font-medium mb-2">
                                             Confirm Password
                                         </label>
-
-                                        <input
-                                            type="password"
-                                            value={field.state.value}
-                                            onChange={(e) => field.handleChange(e.target.value)}
-                                            placeholder="Confirm password"
-                                            className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition"
-                                        />
+                                        <div className='w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-black transition flex justify-between'>
+                                            <input
+                                                type={showConfirmPassword ? 'text' : 'password'} value={field.state.value}
+                                                onChange={(e) => field.handleChange(e.target.value)}
+                                                placeholder="Confirm password"
+                                                className="outline-none"
+                                            />
+                                            <button type='button' onClick={() => setShowConfirmPassword((prev) => !prev)}>{showConfirmPassword ? <FaEyeSlash /> : <FaEye />}</button>
+                                        </div>
                                         {field.state.meta.errors.map((error, index) => (
                                             <p key={index} className="text-red-500 text-xs mt-1">
                                                 {error?.message || error}
@@ -634,9 +642,11 @@ function Register() {
                             )}
                         </Subscribe>
 
-                        {error && (
-                            <p className="text-sm text-red-600">{error}</p>
-                        )}
+                        {
+                            error && (
+                                <p className="text-sm text-red-600">{error}</p>
+                            )
+                        }
 
                     </form>
 

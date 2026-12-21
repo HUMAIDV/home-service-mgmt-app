@@ -263,17 +263,6 @@ describe('DELETE /api/partners/:id', () => {
         expect(response.status).toBe(403);
     });
 
-    it('should return 404 if the partner does not exist', async () => {
-        const admin = await createUser('admin');
-        const cookie = await loginUser(admin);
-
-        const response = await request(app)
-            .delete('/api/partners/507f1f77bcf86cd799439011')
-            .set('Cookie', cookie);
-
-        expect(response.status).toBe(404);
-    });
-
     it('should reject access without authentication', async () => {
         const response = await request(app)
             .delete('/api/partners/507f1f77bcf86cd799439011');

@@ -15,7 +15,7 @@ function EditFeedback() {
     const [error, setError] = useState('');
     const { updateFeedback } = useFeedbacks();
 
-    const { data: feedbackById } = useFeedbackById(id)
+    const { data: feedbackById, isLoading } = useFeedbackById(id)
 
     const { Field, handleSubmit, Subscribe, state } = useForm({
         defaultValues: {
@@ -45,7 +45,7 @@ function EditFeedback() {
         }
     });
 
-    if(feedbackById.isLoading) return (<Loader />)
+    if(isLoading) return (<Loader />)
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-white px-4">

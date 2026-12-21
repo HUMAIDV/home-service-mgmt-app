@@ -194,7 +194,7 @@ describe('ScheduleForm Component', () => {
                 endDate: ''
             });
 
-            expect(mockNavigate).toHaveBeenCalledWith('/');
+            expect(mockNavigate).toHaveBeenCalledWith('/schedules');
         });
     });
 
@@ -238,7 +238,7 @@ describe('ScheduleForm Component', () => {
                 endDate: ''
             });
 
-            expect(mockNavigate).toHaveBeenCalledWith('/');
+            expect(mockNavigate).toHaveBeenCalledWith('/schedules');
         });
     });
 
@@ -282,7 +282,7 @@ describe('ScheduleForm Component', () => {
                 endDate: ''
             });
 
-            expect(mockNavigate).toHaveBeenCalledWith('/');
+            expect(mockNavigate).toHaveBeenCalledWith('/schedules');
         });
     });
 

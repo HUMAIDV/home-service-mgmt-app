@@ -77,7 +77,6 @@ function ScheduleForm() {
                 onSubmit={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    console.log('Form state on submit:', state.values, state.errors);
                     handleSubmit();
                 }}
                 className="space-y-6"

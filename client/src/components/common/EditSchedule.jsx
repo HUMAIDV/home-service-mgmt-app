@@ -46,7 +46,6 @@ function EditSchedule() {
         onSubmit: async ({ value, formApi }) => {
             try {
                 setError('');
-                console.log("attempting", value)
                 const res = await updateRecurringSchedule.mutateAsync({
                     id, recurringScheduleData: value
                 });
@@ -106,7 +105,6 @@ function EditSchedule() {
                 onSubmit={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    console.log('Form state on submit:', state.values, state.errors);
                     handleSubmit();
                 }}
                 className="space-y-6"

@@ -121,6 +121,6 @@ describe('AllCustomers Component', () => {
 
         render(<AllCustomers />);
 
-        expect(screen.getByText('Data not available')).toBeInTheDocument();
+        expect(screen.getByText('Unable to load users.')).toBeInTheDocument();
     });
 });

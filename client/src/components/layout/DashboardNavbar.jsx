@@ -10,7 +10,7 @@ const DashboardNavbar = () => {
         <nav className='flex justify-between items-center bg-white p-4 m-2 rounded-xl shadow-xl md:ml-78 md:m-0 md:rounded-none'>
             <div id="logo" className='ml-3 text-xl font-bold'>
             <Link to={'/dashboard'}>
-                <p>Admin Dashboard</p>
+                <p className='text-black sm:px-5'>Admin Dashboard</p>
             </Link>
             </div>
             {/* <NotificationsSidebar /> */}

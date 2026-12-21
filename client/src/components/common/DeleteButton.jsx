@@ -10,10 +10,11 @@ function DeleteButton({ onDelete, id }) {
     const [message, setMessage] = useState("");
     const [showDelete, setShowDelete] = useState(false)
 
-    const handleDelete = () => {
+    const handleDelete = async () => {
         setLoading(true);
         try{
-            onDelete(id)
+            await onDelete(id)
+            setShowDelete(false);
         }catch(error){
             setMessage('Something went wrong. Please try again')
         }finally{

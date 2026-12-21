@@ -260,7 +260,7 @@ describe('CreateBooking Component', () => {
                 }
             });
 
-            expect(mockNavigate).toHaveBeenCalledWith('/');
+            expect(mockNavigate).toHaveBeenCalledWith('/bookings/success');
         });
     });
 

@@ -35,10 +35,10 @@ export const getSchedules = async (req, res, next) => {
     try {
         let schedule;
         if(req.user.role === 'admin'){
-            schedule = await RecurringSchedule.find().populate('serviceId').populate('customerId')
+            schedule = await RecurringSchedule.find().populate('serviceId').populate('customerId').sort({ createdAt: -1 })
         }
         if(req.user.role === 'customer'){
-            schedule = await RecurringSchedule.find({customerId: req.user.id}).populate('serviceId').populate('customerId')
+            schedule = await RecurringSchedule.find({customerId: req.user.id}).populate('serviceId').populate('customerId').sort({ createdAt: -1 })
         }
         res.status(200).json(schedule);
     } catch (error) {
