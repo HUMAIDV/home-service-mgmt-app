@@ -22,13 +22,14 @@ jobs:
         env:
           JWT_SECRET: test_jwt_secret
           NODE_ENV: test
-          TZ: Asia/Kolkata
         run: |
           npm ci
           npm test
 
       - name: Install and run frontend tests
         working-directory: ./client
+        env:
+          TZ: Asia/Kolkata
         run: |
           npm ci
           npm test -- --run

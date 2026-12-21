@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import PartnerProfessionalInfo from '../pages/partner/PartnerProfessionalInfo';
+import PartnerProfessionalInfo from '../pages/Partner/PartnerProfessionalInfo';
 import { usePartnerProfile } from '../hooks/usePartnerProfile';
 import { useServices } from '../hooks/useServices';
 import { useProfile } from '../hooks/useProfile';

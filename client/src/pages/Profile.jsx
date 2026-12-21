@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import useAuthStore from '../store/authStore';
 import { useProfile } from '../hooks/useProfile';
-import PartnerProfessionalInfo from './partner/PartnerProfessionalInfo';
+import PartnerProfessionalInfo from './Partner/PartnerProfessionalInfo';
 
 const emptyAddress = {
     label: '',
