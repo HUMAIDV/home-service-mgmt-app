@@ -125,7 +125,7 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone
+git clone https://github.com/HUMAIDV/home-service-mgmt-app.git
 cd home-service-mgmt
 ```
 
@@ -209,7 +209,6 @@ HomeServe/
 - Advanced service provider search.
 - Analytics and reporting dashboard.
 - Application monitoring and centralized logging.
-- Performance optimization and caching.
 - Mobile application.
 
 ---
