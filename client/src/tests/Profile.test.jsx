@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Profile from '../pages/Profile';
 import useAuthStore from '../store/authStore';
 import { useProfile } from '../hooks/useProfile';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const mockNavigate = vi.fn();
 const mockUpdateProfile = vi.fn();
@@ -50,7 +51,20 @@ const mockUser = {
     ]
 };
 
-const renderComponent = () => render(
+const renderWithQueryClient = (ui) => {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+    },
+  });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      {ui}
+    </QueryClientProvider>
+  );
+};
+
+const renderComponent = () => renderWithQueryClient(
     <MemoryRouter>
         <Profile />
     </MemoryRouter>
