@@ -53,67 +53,7 @@ function App() {
     <>
       <SocketConnection />
       <Routes>
-        {/* Add verify partner & Add completed at on mark as complete */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-        {/* Fix form error display */}
-
+        
         {/* Public routes */}
         <Route element={<PublicRoute />}>
           <Route path="/login" element={<Login />} />
