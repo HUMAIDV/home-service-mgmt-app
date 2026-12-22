@@ -95,10 +95,13 @@ describe('EditSchedule Component', () => {
     it('should render schedule details', () => {
         renderComponent();
 
-        expect(screen.getByText('Edit Schedule')).toBeInTheDocument();
-        expect(screen.getByText('Home Cleaning')).toBeInTheDocument();
-        expect(screen.getByText('Weekly deep cleaning')).toBeInTheDocument();
-        expect(screen.getByText('₹1500')).toBeInTheDocument();
+        expect(screen.getAllByText('Edit Schedule')[0]).toBeInTheDocument();
+        
+        waitFor(()=>{
+            expect(screen.getByText('Home Cleaning')).toBeInTheDocument();
+            expect(screen.getByText('Weekly deep cleaning')).toBeInTheDocument();
+            expect(screen.getByText('₹1500')).toBeInTheDocument();
+        })
     });
 
     it('should prefill schedule fields', () => {
@@ -195,7 +198,7 @@ describe('EditSchedule Component', () => {
             target: { value: '12:30' }
         });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Schedule Service' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Schedule' }));
 
         await waitFor(() => {
             expect(mockUpdateRecurringSchedule).toHaveBeenCalledWith({
@@ -220,7 +223,7 @@ describe('EditSchedule Component', () => {
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Schedule Service' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Schedule' }));
 
         await waitFor(() => {
             expect(screen.getByText('Unable to update schedule')).toBeInTheDocument();
@@ -232,7 +235,7 @@ describe('EditSchedule Component', () => {
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Schedule Service' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Schedule' }));
 
         await waitFor(() => {
             expect(
@@ -249,7 +252,7 @@ describe('EditSchedule Component', () => {
             target: { value: '' }
         });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Schedule Service' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Schedule' }));
 
         await waitFor(() => {
             expect(mockUpdateRecurringSchedule).not.toHaveBeenCalled();

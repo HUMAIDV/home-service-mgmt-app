@@ -122,7 +122,7 @@ describe('EditBooking Component', () => {
 
         const dateInput = document.querySelector('input[type="datetime-local"]');
 
-        expect(dateInput).toHaveValue('2027-01-15T15:30');
+        expect(dateInput).toHaveValue('2027-01-15T10:00');
     });
 
     it('should update address fields', () => {
@@ -161,7 +161,7 @@ describe('EditBooking Component', () => {
             { target: { value: '456 New Street' } }
         );
 
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm Booking' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Booking' }));
 
         await waitFor(() => {
             expect(mockUpdateServiceRequest).toHaveBeenCalledWith({
@@ -186,7 +186,7 @@ describe('EditBooking Component', () => {
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm Booking' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Booking' }));
 
         await waitFor(() => {
             expect(screen.getByText('Unable to update booking')).toBeInTheDocument();
@@ -198,7 +198,7 @@ describe('EditBooking Component', () => {
 
         renderComponent();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm Booking' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Booking' }));
 
         await waitFor(() => {
             expect(
@@ -215,7 +215,7 @@ describe('EditBooking Component', () => {
             { target: { value: '' } }
         );
 
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm Booking' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Edit Booking' }));
 
         await waitFor(() => {
             expect(mockUpdateServiceRequest).not.toHaveBeenCalled();
