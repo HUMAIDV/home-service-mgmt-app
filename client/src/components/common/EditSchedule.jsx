@@ -89,15 +89,15 @@ function EditSchedule() {
             {/* Selected Schedule */}
             <div className="border border-gray-200 rounded-xl p-5 mb-8">
                 <h2 className="font-semibold text-lg">
-                    {schedule?.serviceId.name}
+                    {schedule?.serviceId?.name}
                 </h2>
 
                 <p className="text-gray-500 text-sm mt-1">
-                    {schedule?.serviceId.description}
+                    {schedule?.serviceId?.description}
                 </p>
 
                 <p className="font-semibold mt-3">
-                    ₹{schedule?.serviceId.basePrice}
+                    ₹{schedule?.serviceId?.basePrice}
                 </p>
             </div>
 
