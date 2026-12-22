@@ -50,10 +50,10 @@ export const getScheduleById = async (req, res, next) => {
     try {
         let schedule;
         if(req.user.role === 'admin'){
-            schedule = await RecurringSchedule.findById(req.params.id);
+            schedule = await RecurringSchedule.findById(req.params.id).populate('serviceId');
         }
         if(req.user.role === 'customer'){
-            schedule = await RecurringSchedule.findOne({_id: req.params.id, customerId: req.user.id});
+            schedule = await RecurringSchedule.findOne({_id: req.params.id, customerId: req.user.id}).populate('serviceId');
         }
 
         if (!schedule) {

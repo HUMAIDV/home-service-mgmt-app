@@ -13,8 +13,6 @@ function Services() {
 
     const { search, selectedCategory, setSearch, setSelectedCategory } = useQueryStore();
 
-    // const [search, setSearch] = useState('');
-    // const [selectedCategory, setSelectedCategory] = useState('All');
     const [sortBy, setSortBy] = useState('default');
 
     const {

@@ -89,15 +89,15 @@ function EditSchedule() {
             {/* Selected Schedule */}
             <div className="border border-gray-200 rounded-xl p-5 mb-8">
                 <h2 className="font-semibold text-lg">
-                    {schedule.name}
+                    {schedule?.serviceId.name}
                 </h2>
 
                 <p className="text-gray-500 text-sm mt-1">
-                    {schedule.description}
+                    {schedule?.serviceId.description}
                 </p>
 
                 <p className="font-semibold mt-3">
-                    ₹{schedule.basePrice}
+                    ₹{schedule?.serviceId.basePrice}
                 </p>
             </div>
 
@@ -279,7 +279,7 @@ function EditSchedule() {
                             disabled={isSubmitting}
                             className="w-full bg-black text-white py-3 rounded-lg font-medium hover:opacity-80 disabled:opacity-50 transition-all-ease"
                         >
-                            {isSubmitting ? 'Scheduling...' : 'Schedule Service'}
+                            {isSubmitting ? 'Saving...' : 'Edit Schedule'}
                         </button>
                     )}
                 </Subscribe>

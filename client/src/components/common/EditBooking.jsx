@@ -26,9 +26,7 @@ function EditBooking() {
 
         const d = new Date(date);
 
-        const offset = d.getTimezoneOffset() * 60000;
-
-        return new Date(d.getTime() - offset)
+        return new Date(d.getTime())
             .toISOString()
             .slice(0, 16);
     };
@@ -219,9 +217,6 @@ function EditBooking() {
 
                 {/* Schedule */}
                 <div>
-                    <h2 className="text-xl font-semibold mb-4">
-                        Schedule Service
-                    </h2>
 
                     <Field name="scheduledAt">
                         {(field) => (
@@ -267,7 +262,7 @@ function EditBooking() {
                             disabled={isSubmitting}
                             className="w-full bg-black text-white py-3 rounded-lg font-medium hover:opacity-80 disabled:opacity-50 transition-all-ease"
                         >
-                            {isSubmitting ? 'Booking...' : 'Confirm Booking'}
+                            {isSubmitting ? 'Saving...' : 'Edit Booking'}
                         </button>
                     )}
                 </Subscribe>

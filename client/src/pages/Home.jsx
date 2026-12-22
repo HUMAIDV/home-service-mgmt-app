@@ -8,46 +8,6 @@ import Loader from '../components/common/Loader';
 import useQueryStore from '../store/queryStore';
 import { MdHighQuality, MdPieChart, MdVerified, MdWorkspacePremium } from 'react-icons/md';
 
-// const categories = [
-//     { name: 'Cleaning', icon: '✧' },
-//     { name: 'Plumbing', icon: '⌁' },
-//     { name: 'Electrical', icon: 'ϟ' },
-//     { name: 'Painting', icon: '▧' },
-//     { name: 'Carpentry', icon: '⌘' },
-//     { name: 'Appliance', icon: '▣' }
-// ];
-
-const popularServices = [
-    {
-        name: 'Home Deep Cleaning',
-        category: 'Cleaning',
-        price: '₹999',
-        rating: '4.9',
-        icon: '✧'
-    },
-    {
-        name: 'Plumbing Repair',
-        category: 'Plumbing',
-        price: '₹299',
-        rating: '4.8',
-        icon: '⌁'
-    },
-    {
-        name: 'Electrical Repair',
-        category: 'Electrical',
-        price: '₹399',
-        rating: '4.9',
-        icon: 'ϟ'
-    },
-    {
-        name: 'AC Servicing',
-        category: 'Appliances',
-        price: '₹599',
-        rating: '4.7',
-        icon: '❄'
-    }
-];
-
 function Home() {
 
     const user = useAuthStore((state) => state.user);
@@ -59,8 +19,7 @@ function Home() {
 
     const categories = [...new Set(services?.map(s => s.category))];
 
-    const popularServices = services?.slice(0, 5);
-
+    const popularServices = services?.slice(0, 4);
 
     if (isLoading) return (<Loader />)
     if (isError || !services) return (<p className="p-10 text-center text-gray-500"> Unable to load services...</p>)
