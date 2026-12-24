@@ -49,7 +49,6 @@ function EditSchedule() {
                 const res = await updateRecurringSchedule.mutateAsync({
                     id, recurringScheduleData: value
                 });
-                console.log("response", res)
                 if (res) {
                     formApi.reset();
                     navigate('/');

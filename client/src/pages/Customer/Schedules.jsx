@@ -36,6 +36,8 @@ function Schedules() {
                             <thead>
                                 <tr>
                                     <th>#</th>
+                                    <th>Service</th>
+                                    <th>Amount</th>
                                     <th>Frequency</th>
                                     <th>Scheduled Day</th>
                                     <th>Scheduled Date</th>
@@ -57,6 +59,9 @@ function Schedules() {
                                         <th className='text-gray-500'>
                                             {index + 1}
                                         </th>
+
+                                        <td>{schedule?.serviceId?.name}</td>
+                                        <td>{schedule?.serviceId?.basePrice}</td>
 
                                         <td>{schedule?.frequency.toUpperCase()}</td>
                                         <td>

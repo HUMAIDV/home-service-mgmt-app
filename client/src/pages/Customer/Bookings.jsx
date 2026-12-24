@@ -50,8 +50,9 @@ function Bookings() {
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Scheduled At</th>
+                                    <th>Service</th>
                                     <th>Amount</th>
+                                    <th>Scheduled At</th>
                                     <th>Booking Status</th>
                                     <th>Partner Details</th>
                                     <th></th>
@@ -68,6 +69,8 @@ function Bookings() {
                                         <tr key={booking._id}>
                                             <th className="text-gray-500">{index + 1}</th>
 
+                                        <td>{booking?.serviceId?.name}</td>
+                                        <td>{booking?.price}</td>
                                             <td>
                                                 {new Date(booking?.scheduledAt).toLocaleDateString("en-IN", {
                                                     timeZone: "UTC",
@@ -79,7 +82,6 @@ function Bookings() {
                                                     hour12: true,
                                                 })}
                                             </td>
-                                            <td>{booking?.price}</td>
 
                                             <td className="min-w-40">
                                                 <span

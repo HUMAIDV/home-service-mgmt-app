@@ -223,7 +223,7 @@ function Register() {
                                                 type={showPassword ? 'text' : 'password'}
                                                 value={field.state.value}
                                                 onChange={(e) => field.handleChange(e.target.value)}
-                                                className='outline-none'
+                                                className='max-w-35 sm:max-w-full outline-none'
                                                 placeholder="Enter your password"
                                             />
                                             <button type='button' onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? <FaEyeSlash /> : <FaEye />}</button>
@@ -250,7 +250,7 @@ function Register() {
                                                 type={showConfirmPassword ? 'text' : 'password'} value={field.state.value}
                                                 onChange={(e) => field.handleChange(e.target.value)}
                                                 placeholder="Confirm password"
-                                                className="outline-none"
+                                                className="max-w-35 sm:max-w-full outline-none"
                                             />
                                             <button type='button' onClick={() => setShowConfirmPassword((prev) => !prev)}>{showConfirmPassword ? <FaEyeSlash /> : <FaEye />}</button>
                                         </div>
