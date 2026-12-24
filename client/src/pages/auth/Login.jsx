@@ -111,7 +111,7 @@ function Login() {
                                                 value={field.state.value}
                                                 onChange={(e) => field.handleChange(e.target.value)}
                                                 placeholder="Enter your password"
-                                                className='max-w-35 sm:max-w-full bg-black outline-none'
+                                                className='max-w-35 sm:max-w-full outline-none'
                                             />
                                             <button type='button' onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? <FaEyeSlash /> : <FaEye />}</button>
                                         </div>
