@@ -120,25 +120,45 @@ function Bookings() {
                                                         booking.status !== "completed" && "NA"
                                                     )}
 
-                                                    {booking.status === "completed" &&
-                                                        (existingFeedback ? (
-                                                            <>
+                                                    {booking.status === "completed" && (
+                                                        <>
+
+                                                            {existingFeedback ? (
+                                                                <>
+                                                                    <Link
+                                                                        to={`edit-feedback/${existingFeedback._id}`}
+                                                                        className="btn flex items-center gap-2"
+                                                                    >
+                                                                        Edit Feedback
+                                                                    </Link>
+                                                                    <DeleteButton
+                                                                        onDelete={handleDeleteFeedback}
+                                                                        id={existingFeedback._id}
+                                                                    />
+                                                                </>
+                                                            ) : (
                                                                 <Link
-                                                                    to={`edit-feedback/${existingFeedback._id}`}
+                                                                    to={`${booking._id}/create-feedback`}
                                                                     className="btn flex items-center gap-2"
                                                                 >
-                                                                    Edit Feedback
+                                                                    Add Feedback
                                                                 </Link>
-                                                                <DeleteButton onDelete={handleDeleteFeedback} id={existingFeedback._id} />
-                                                            </>
-                                                        ) : (
-                                                            <Link
-                                                                to={`${booking._id}/create-feedback`}
-                                                                className="btn flex items-center gap-2"
-                                                            >
-                                                                Add Feedback
-                                                            </Link>
-                                                        ))}
+                                                            )}
+                                                            {booking.completedAt && (
+                                                                <span>Completed On:
+                                                                    {new Date(booking.completedAt).toLocaleDateString("en-IN", {
+                                                                        day: "numeric",
+                                                                        month: "short",
+                                                                        year: "numeric",
+                                                                        hour: "2-digit",
+                                                                        minute: "2-digit",
+                                                                        hour12: true,
+                                                                    })}
+                                                                </span>
+                                                            )}
+                                                        </>
+                                                    )}
+
                                                 </span>
                                             </td>
                                         </tr>

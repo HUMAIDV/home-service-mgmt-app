@@ -29,7 +29,7 @@ function ScheduleForm() {
             scheduledDate: null,
             scheduledTime: '09:00',
             startDate: '',
-            endDate: ''
+            endDate: null
         },
 
         validators: {

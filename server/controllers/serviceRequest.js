@@ -226,6 +226,11 @@ export const updateServiceRequest = async (req, res, next) => {
             });
         }
 
+        const updateFields = { status };
+        if (status === 'completed') {
+            updateFields.completedAt = new Date();
+        }
+
         const request = await ServiceRequest.findOneAndUpdate(
             {
                 _id: req.params.id,
@@ -233,9 +238,7 @@ export const updateServiceRequest = async (req, res, next) => {
                 status: { $in: ['accepted', 'in-progress'] }
             },
             {
-                $set: {
-                    status
-                }
+                $set: updateFields
             },
             { new: true }
         );

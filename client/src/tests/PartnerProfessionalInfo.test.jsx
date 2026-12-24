@@ -1,13 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import PartnerProfessionalInfo from '../pages/Partner/PartnerProfessionalInfo';
-import { usePartnerProfile } from '../hooks/usePartnerProfile';
 import { useServices } from '../hooks/useServices';
 import { useProfile } from '../hooks/useProfile';
-
-vi.mock('../hooks/usePartnerProfile', () => ({
-    usePartnerProfile: vi.fn()
-}));
 
 vi.mock('../hooks/useServices', () => ({
     useServices: vi.fn()
@@ -46,17 +41,14 @@ describe('PartnerProfessionalInfo Component', () => {
     beforeEach(() => {
         vi.clearAllMocks();
 
-        usePartnerProfile.mockReturnValue({
-            partner: mockPartner,
-            isLoading: false
-        });
-
         useServices.mockReturnValue({
             services: mockServices,
             isLoading: false
         });
 
         useProfile.mockReturnValue({
+            partner: mockPartner,
+            isLoading: false,
             updatePartnerProfile: {
                 mutateAsync: mockUpdatePartner,
                 isPending: false
@@ -65,7 +57,7 @@ describe('PartnerProfessionalInfo Component', () => {
     });
 
     it('should display loading state when partner information is loading', () => {
-        usePartnerProfile.mockReturnValue({
+        useProfile.mockReturnValue({
             partner: null,
             isLoading: true
         });
@@ -91,7 +83,7 @@ describe('PartnerProfessionalInfo Component', () => {
     });
 
     it('should display message when partner profile is unavailable', () => {
-        usePartnerProfile.mockReturnValue({
+        useProfile.mockReturnValue({
             partner: null,
             isLoading: false
         });

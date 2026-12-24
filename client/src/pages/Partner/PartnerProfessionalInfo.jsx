@@ -1,26 +1,23 @@
 import { useEffect, useState } from 'react';
 import { useForm } from '@tanstack/react-form';
-
-import { usePartnerProfile } from '../../hooks/usePartnerProfile';
 import { useServices } from '../../hooks/useServices';
 import { useProfile } from '../../hooks/useProfile';
 
 import { partnerProfileSchema } from '../../schemas/partnerSchema';
+import useAuthStore from '../../store/authStore';
 
 const PartnerProfessionalInfo = () => {
-    const {
-        partner,
-        isLoading
-    } = usePartnerProfile();
-
+    const user = useAuthStore((state)=> state.user)
     const {
         services,
         isLoading: servicesLoading
     } = useServices();
 
     const {
+        partner,
+        isLoading,
         updatePartnerProfile
-    } = useProfile();
+    } = useProfile(user?.role);
 
     const [error, setError] = useState('');
     const [success, setSuccess] = useState(false);

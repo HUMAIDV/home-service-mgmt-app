@@ -137,7 +137,7 @@ export const validateRecurringSchedule = [
         .withMessage('Invalid start date'),
 
     body('endDate')
-        .optional()
+        .optional({ nullable: true })
         .isISO8601()
         .withMessage('Invalid end date')
         .custom((endDate, { req }) => {

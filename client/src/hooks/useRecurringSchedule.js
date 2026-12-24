@@ -45,9 +45,7 @@ export const useRecurringSchedules = () => {
 
     const deleteRecurringSchedule = useMutation({
         mutationFn: async (id) => {
-            console.log('Deleting schedule with ID:', id); // Debugging line
             const res = await api.delete(`/recurring-schedules/${id}`);
-            console.log("Respd", res)
             return res.data;
         },
         onSuccess: () => {

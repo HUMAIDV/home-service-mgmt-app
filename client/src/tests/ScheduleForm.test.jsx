@@ -191,7 +191,7 @@ describe('ScheduleForm Component', () => {
                 scheduledDate: null,
                 scheduledTime: '09:00',
                 startDate,
-                endDate: ''
+                endDate: null
             });
 
             expect(mockNavigate).toHaveBeenCalledWith('/schedules');
@@ -235,7 +235,7 @@ describe('ScheduleForm Component', () => {
                 scheduledDate: null,
                 scheduledTime: '09:00',
                 startDate,
-                endDate: ''
+                endDate: null
             });
 
             expect(mockNavigate).toHaveBeenCalledWith('/schedules');
@@ -279,7 +279,7 @@ describe('ScheduleForm Component', () => {
                 scheduledDate: 15,
                 scheduledTime: '09:00',
                 startDate,
-                endDate: ''
+                endDate: null
             });
 
             expect(mockNavigate).toHaveBeenCalledWith('/schedules');

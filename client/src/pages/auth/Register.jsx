@@ -62,22 +62,16 @@ function Register() {
             try {
                 const { confirmPassword, ...payload } = value;
 
-                let res;
-
-                if (payload.role === 'partner') {
-                    res = await register(payload);
-                }
                 if (payload.role === 'customer') {
                     delete payload.skills;
                     delete payload.experience;
                     delete payload.availability;
-                    res = await register(payload);
                 }
+
+                await register(payload);
                 setError('');
-                if (res) {
-                    formApi.reset()
-                    navigate('/login')
-                }
+                formApi.reset()
+                navigate('/login')
             } catch (error) {
                 setError(
                     error.response?.data?.message ||

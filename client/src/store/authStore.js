@@ -20,7 +20,6 @@ const useAuthStore = create((set) => ({
     register: async (formData) => {
         try {
             const res = await api.post('/auth/register', formData);
-            set({ user: res.data.user });
         } catch (error) {
             console.error('Registration failed:', error);
             throw error;

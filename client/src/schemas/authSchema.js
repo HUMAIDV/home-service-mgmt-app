@@ -43,7 +43,7 @@ export const registerSchema = z.object({
 
     contact: z.string()
         .trim()
-        .min(10, 'Enter a valid contact number'),
+        .length(10, 'Enter a valid contact number'),
 
     password: z.string()
         .min(8, 'Password must contain at least 8 characters'),

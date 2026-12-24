@@ -13,7 +13,6 @@ export const useProfile = (role) => {
         enabled: role === 'admin',
     });
 
-
     const getAllPartners = useQuery({
         queryKey: ['profiles', 'allPartners'],
         queryFn: async () => {
@@ -21,6 +20,15 @@ export const useProfile = (role) => {
             return res.data;
         },
         enabled: role === 'admin',
+    });
+
+    const partnerProfileQuery = useQuery({
+        queryKey: ['profiles', 'partnerProfile'],
+        queryFn: async () => {
+            const res = await api.get('/partners/profile');
+            return res.data;
+        },
+        enabled: role === 'partner',
     });
 
     const updateUserProfile = useMutation({
@@ -77,6 +85,10 @@ export const useProfile = (role) => {
 
         allUsers: getAllUsers.data,
         allPartners: getAllPartners.data,
+
+        partner: partnerProfileQuery.data,
+        isLoading: partnerProfileQuery.isLoading,
+        isError: partnerProfileQuery.isError,
 
         updateUserProfile,
         deleteUserProfile,

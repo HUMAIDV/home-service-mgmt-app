@@ -32,7 +32,6 @@ function CreateFeedback() {
                     requestId: id,
                     ...value
                 }
-                console.log("FDFEd",feedBackData)
                 const res = await createFeedback.mutateAsync(feedBackData);
                 if (res) {
                     formApi.reset();

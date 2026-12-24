@@ -48,6 +48,7 @@ function AllBookings() {
                                         <td>{booking?.price}</td>
 
                                         <td>{new Date(booking?.scheduledAt).toLocaleDateString("en-IN", {
+                                            timeZone: "UTC",
                                             day: "numeric",
                                             month: "short",
                                             year: "numeric",

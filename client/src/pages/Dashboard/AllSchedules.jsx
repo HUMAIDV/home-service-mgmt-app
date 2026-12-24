@@ -59,7 +59,7 @@ function AllSchedules() {
                                         </td>
                                         <td>{schedule?.scheduledTime}</td>
                                         <td>{new Date(schedule?.startDate).toDateString()}</td>
-                                        <td>{new Date(schedule?.endDate).toDateString()}</td>
+                                        <td>{schedule?.endDate ? new Date(schedule?.endDate).toDateString() : 'NA'}</td>
                                         <td>{new Date(schedule?.nextRunAt).toDateString()}</td>
 
 
